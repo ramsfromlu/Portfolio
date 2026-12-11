@@ -1,0 +1,46 @@
+import type { Metadata } from "next";
+import { Source_Serif_4, Inter } from "next/font/google";
+import { ThemeProvider } from "next-themes";
+import "./globals.css";
+
+const serif = Source_Serif_4({
+  variable: "--font-serif",
+  subsets: ["latin"],
+});
+
+const sans = Inter({
+  variable: "--font-sans",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://ramil-bonifacio.vercel.app"),
+  title: "Ramil Merida Bonifacio | IT Student and Full-Stack Developer",
+  description:
+    "Portfolio of Ramil Merida Bonifacio, an IT student specializing in business analytics and practical web and mobile development.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Ramil Merida Bonifacio",
+    description: "IT student and aspiring full-stack developer.",
+    type: "website",
+    images: [{ url: "/og.svg", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ramil Merida Bonifacio",
+    description: "IT student and aspiring full-stack developer.",
+    images: ["/og.svg"],
+  },
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en" suppressHydrationWarning className={`${serif.variable} ${sans.variable}`}>
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+          {children}
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}

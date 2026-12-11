@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f7f5ef"/>
+  <rect x="72" y="72" width="1056" height="486" rx="32" fill="#fffefa" stroke="#d9dde5" stroke-width="3"/>
+  <text x="120" y="240" fill="#315ea8" font-family="Georgia, serif" font-size="72" font-weight="700">Ramil Merida Bonifacio</text>
+  <text x="120" y="320" fill="#172033" font-family="Arial, sans-serif" font-size="34">IT Student · Full-Stack Developer</text>
+  <text x="120" y="390" fill="#627086" font-family="Arial, sans-serif" font-size="28">Business Analytics · Laravel · React · MySQL</text>
+  <text x="120" y="490" fill="#315ea8" font-family="Arial, sans-serif" font-size="22" font-weight="700">OPEN TO JUNIOR DEVELOPER ROLES</text>
+</svg>
