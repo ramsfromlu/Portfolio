@@ -4,7 +4,7 @@ Approved: 2026-12-11
 
 This is the source of truth for the portfolio. Changes require explicit approval.
 
-- Name: Ramil Merida Bonifacio
+- Name: Ramil Bonifacio
 - Title: Business Analytics | Laravel PHP | Vite | MySQL
 - Audience: Junior developer roles and remote roles
 - Tone: Formal
@@ -24,4 +24,4 @@ Project: Jeep PS Tracker
 - Stack: MySQL, Laravel, React, React Native
 - Live URL: Not deployed
 - GitHub URL: Available on request
-- Screenshots: Not available
+- Screenshots: Login, Student 1-4, Driver 1-3; login credentials and message details are redacted

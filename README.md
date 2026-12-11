@@ -1,4 +1,4 @@
-# Ramil Merida Bonifacio - Developer Portfolio
+# Ramil Bonifacio - Developer Portfolio
 
 A responsive developer portfolio built with Next.js App Router, React, TypeScript, Tailwind CSS, Framer Motion, and Lucide icons.
 
@@ -31,3 +31,8 @@ Open `http://localhost:3000`.
 ## Content
 
 Portfolio facts are maintained in `content/`. Approved content is recorded in `docs/CONTENT_APPROVED.md`. Follow `docs/CONTENT_GUIDE.md` when adding projects, certificates, skills, or replacing the resume.
+
+## Contact form
+
+Create a Formspree form and add its form ID as `NEXT_PUBLIC_FORMSPREE_ID` in the root `.env.local` file.
+Add the same variable to Vercel's Environment Variables and redeploy. The submit button stays disabled until the ID is configured.

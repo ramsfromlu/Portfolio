@@ -14,24 +14,26 @@ Implementation
 - Project detail route
 - Theme toggle and mobile menu
 - Project filtering
-- Contact form UI with validation and unconfigured state
+- Redesigned responsive Contact section with accessible topic selection and validation
+- Formspree contact submission with client-side Zod validation and honeypot
 - Resume copied to public
+- Profile photo connected
+- Jeep PS Tracker screenshots added in login, student 1-4, driver 1-3 order
+- Login credentials and message details redacted from screenshots
 - Sitemap, robots, metadata, and social preview
 
 ## Pending
 - Complete Playwright/browser execution after missing Windows browser libraries are available
 - Complete lighthouse and accessibility scans
-- Complete contact form account setup
-- Add missing GitHub project link, LinkedIn URL, photo, and project screenshots
+- Create Formspree form and configure its ID locally and in Vercel
+- Add missing GitHub project link and LinkedIn URL
 - Initialize GitHub and deploy
 
 ## Known gaps
-- Profile photo not provided
-- Project screenshots not provided
 - Live project URL not available
 - GitHub project URL available on request
 - LinkedIn URL not provided
-- Web3Forms access key not configured
+- Formspree form ID not configured
 - Certificate and honor proof files not yet copied
 - Playwright browser launch is blocked by missing Windows system libraries: harfbuzz.dll, ICU, Brotli, JPEG XL, zlib, crypto, ngtcp2, and spng
 - Firefox, WebKit, real iOS/Android, macOS Safari, Lighthouse live, and live deployment not yet tested
@@ -54,4 +56,4 @@ npm run dev
 ```
 
 ## Next exact task
-Fix build/type errors, add tests, run smoke checks, then prepare deployment.
+Add project GitHub and LinkedIn URLs when provided; continue browser, accessibility, and deployment checks.

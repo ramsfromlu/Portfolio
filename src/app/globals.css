@@ -30,6 +30,20 @@
   --color-accentStrong: var(--accent-strong);
   --font-sans: var(--font-sans);
   --font-serif: var(--font-serif);
+  --color-contact-bg: #182036;
+  --color-contact-card: #111827;
+  --color-contact-card-border: #2a3654;
+  --color-contact-pill: #111a2e;
+  --color-contact-pill-border: #2c3a5c;
+  --color-contact-accent: #8aa9f0;
+  --color-contact-accent-text: #0f172a;
+  --color-contact-text: #e8ecf6;
+  --color-contact-muted: #aab4cc;
+  --color-contact-subtle: #8d99b5;
+  --color-contact-status: #4ade80;
+  --color-contact-error: #fecdd3;
+  --color-contact-error-bg: #3f1d2b;
+  --color-contact-error-border: #9f4559;
 }
 
 html { scroll-behavior: smooth; }
@@ -58,4 +72,9 @@ a, button, input, textarea { outline-offset: 4px; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.contact-section :focus-visible {
+  outline: 2px solid #8aa9f0;
+  outline-offset: 2px;
 }

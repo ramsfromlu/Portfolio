@@ -15,19 +15,19 @@ const sans = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ramil-bonifacio.vercel.app"),
-  title: "Ramil Merida Bonifacio | IT Student and Full-Stack Developer",
+  title: "Ramil Bonifacio | IT Student and Full-Stack Developer",
   description:
-    "Portfolio of Ramil Merida Bonifacio, an IT student specializing in business analytics and practical web and mobile development.",
+    "Portfolio of Ramil Bonifacio, an IT student specializing in business analytics and practical web and mobile development.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Ramil Merida Bonifacio",
+    title: "Ramil Bonifacio",
     description: "IT student and aspiring full-stack developer.",
     type: "website",
     images: [{ url: "/og.svg", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ramil Merida Bonifacio",
+    title: "Ramil Bonifacio",
     description: "IT student and aspiring full-stack developer.",
     images: ["/og.svg"],
   },
@@ -35,7 +35,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${serif.variable} ${sans.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+      className={`${serif.variable} ${sans.variable}`}
+    >
       <body>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           {children}

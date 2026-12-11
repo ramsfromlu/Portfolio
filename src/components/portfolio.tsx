@@ -1,26 +1,27 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useTheme } from "next-themes";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
   Award,
+  Contrast,
   Download,
   Github,
   Linkedin,
   Mail,
   Menu,
-  Moon,
-  Sun,
   X,
 } from "lucide-react";
 import { profile } from "../../content/profile";
 import { skillGroups } from "../../content/skills";
-import { projects, type Project } from "../../content/projects";
+import { projects, type Project, type ProjectCategory } from "../../content/projects";
 import { education, experience } from "../../content/education";
 import { certifications } from "../../content/certifications";
+import { ContactSection } from "@/components/contact-section";
 
 const navItems = [
   ["About", "about"],
@@ -45,10 +46,10 @@ function ThemeButton() {
     <button
       type="button"
       className="grid size-11 place-items-center rounded-full border border-line"
-      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+      aria-label="Toggle color theme"
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
     >
-      {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+      <Contrast size={18} aria-hidden="true" />
     </button>
   );
 }
@@ -56,7 +57,7 @@ function ThemeButton() {
 export function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("about");
-  const [filter, setFilter] = useState("All");
+  const [filter, setFilter] = useState<ProjectCategory | "All">("All");
 
   useEffect(() => {
     const sections = navItems.map(([, id]) => document.getElementById(id)).filter(Boolean);
@@ -71,7 +72,7 @@ export function Portfolio() {
   }, []);
 
   const visibleProjects =
-    filter === "All" ? projects : projects.filter((project) => project.category === filter);
+    filter === "All" ? projects : projects.filter((project) => project.categories.includes(filter));
 
   return (
     <>
@@ -125,7 +126,7 @@ export function Portfolio() {
               Open to junior developer roles
             </p>
             <h1 className="max-w-4xl font-serif text-5xl leading-[0.98] sm:text-7xl">
-              Ramil Merida <span className="italic text-accent">Bonifacio</span>
+              {profile.name}
             </h1>
             <p className="mt-7 max-w-2xl text-xl leading-relaxed text-muted">{profile.intro}</p>
             <p className="mt-4 text-sm font-bold uppercase tracking-[0.16em]">{profile.title}</p>
@@ -153,12 +154,25 @@ export function Portfolio() {
             </div>
           </motion.div>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.08, duration: 0.25 }} className="mx-auto aspect-[4/5] w-full max-w-md rounded-[2rem] border border-line bg-surface p-5">
-            <div className="grid h-full place-items-center rounded-[1.4rem] border border-dashed border-line text-center">
-              <div className="px-8">
-                <p className="font-serif text-7xl text-accent">RM</p>
-                <p className="mt-4 text-sm uppercase tracking-[0.18em] text-muted">Profile photo coming soon</p>
+            {profile.photo ? (
+              <div className="relative h-full overflow-hidden rounded-[1.4rem]">
+                <Image
+                  src={profile.photo}
+                  alt={`${profile.name} profile photo`}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                  preload
+                />
               </div>
-            </div>
+            ) : (
+              <div className="grid h-full place-items-center rounded-[1.4rem] border border-dashed border-line text-center">
+                <div className="px-8">
+                  <p className="font-serif text-7xl text-accent">RM</p>
+                  <p className="mt-4 text-sm uppercase tracking-[0.18em] text-muted">Profile photo coming soon</p>
+                </div>
+              </div>
+            )}
           </motion.div>
         </section>
 
@@ -207,7 +221,7 @@ export function Portfolio() {
           <div className="container-shell">
             <SectionHeading eyebrow="Projects" title="Selected work and case studies." />
             <div className="mb-8 flex flex-wrap gap-2" aria-label="Project filters">
-              {["All", "Full-stack", "Web", "Mobile"].map((item) => (
+              {(["All", "Full-stack", "Web", "Mobile"] as const).map((item) => (
                 <button
                   key={item}
                   type="button"
@@ -222,13 +236,37 @@ export function Portfolio() {
             <div className="grid gap-6">
               {visibleProjects.map((project: Project) => (
                 <article key={project.slug} className="grid overflow-hidden rounded-3xl border border-line lg:grid-cols-[.7fr_1.3fr]">
-                  <div className="grid min-h-64 place-items-center border-b border-line bg-background p-8 lg:border-b-0 lg:border-r">
-                    <p className="text-center font-serif text-3xl text-muted">Screenshot coming soon</p>
+                  <div className="relative min-h-64 border-b border-line bg-background lg:border-b-0 lg:border-r">
+                    {project.logo ? (
+                      <Image
+                        src={project.logo.src}
+                        alt={project.logo.alt}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 35vw"
+                        className="object-contain p-6"
+                      />
+                    ) : project.screenshots?.[0] ? (
+                      <Image
+                        src={project.screenshots[0].src}
+                        alt={project.screenshots[0].alt}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 35vw"
+                        className="object-cover"
+                      />
+                    ) : (
+                      <div className="grid min-h-64 place-items-center p-8">
+                        <p className="text-center font-serif text-3xl text-muted">Screenshot coming soon</p>
+                      </div>
+                    )}
                   </div>
                   <div className="p-7 sm:p-10">
                     <div className="flex flex-wrap items-center gap-3">
                       <span className="rounded-full bg-accent/10 px-3 py-1 text-xs font-bold text-accent">{project.status}</span>
-                      <span className="text-xs uppercase tracking-[0.14em] text-muted">{project.category}</span>
+                      {project.categories.map((category) => (
+                        <span key={category} className="text-xs uppercase tracking-[0.14em] text-muted">
+                          {category}
+                        </span>
+                      ))}
                     </div>
                     <h3 className="mt-5 font-serif text-3xl">{project.name}</h3>
                     <p className="mt-4 max-w-2xl leading-7 text-muted">{project.summary}</p>
@@ -269,23 +307,11 @@ export function Portfolio() {
           </div>
         </section>
 
-        <section id="contact" className="section-space border-t border-line bg-surface">
-          <div className="container-shell grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
-            <div>
-              <SectionHeading eyebrow="Contact" title="Let’s build something practical." />
-              <p className="max-w-md leading-8 text-muted">I’m open to junior developer roles, internship opportunities, and projects where I can continue learning with a team.</p>
-              <a className="mt-6 inline-flex min-h-11 items-center gap-2 font-bold" href={`mailto:${profile.email}`}>
-                <Mail size={18} className="text-accent" /> {profile.email}
-              </a>
-              <p className="mt-4 text-sm text-muted">{profile.address}</p>
-            </div>
-            <ContactForm />
-          </div>
-        </section>
+        <ContactSection />
       </main>
       <footer className="border-t border-line py-8">
         <div className="container-shell flex flex-col gap-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Ramil Merida Bonifacio</p>
+          <p>© 2026 Ramil Bonifacio</p>
           <a href={profile.github} target="_blank" rel="noopener noreferrer" className="font-semibold">GitHub ↗</a>
         </div>
       </footer>
@@ -311,63 +337,3 @@ function Timeline({ items }: { items: { title: string; organization: string; loc
   );
 }
 
-function ContactForm() {
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error" | "unconfigured">("idle");
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
-    const key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
-    if (!key) {
-      setStatus("unconfigured");
-      return;
-    }
-    setStatus("loading");
-    const data = Object.fromEntries(new FormData(form).entries());
-    if (data.website) return;
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ access_key: key, subject: "Portfolio inquiry", ...data }),
-      });
-      const result = await response.json();
-      if (result.success) {
-        setStatus("success");
-        form.reset();
-      } else setStatus("error");
-    } catch {
-      setStatus("error");
-    }
-  }
-
-  return (
-    <form onSubmit={handleSubmit} className="grid gap-5 rounded-3xl border border-line bg-background p-6 sm:p-8" noValidate>
-      <div className="grid gap-5 sm:grid-cols-2">
-        <label className="grid gap-2 text-sm font-semibold">
-          Name
-          <input className="min-h-12 rounded-xl border border-line bg-surface px-4" name="name" required maxLength={80} />
-        </label>
-        <label className="grid gap-2 text-sm font-semibold">
-          Email
-          <input className="min-h-12 rounded-xl border border-line bg-surface px-4" name="email" type="email" required />
-        </label>
-      </div>
-      <label className="grid gap-2 text-sm font-semibold">
-        Message
-        <textarea className="min-h-36 rounded-xl border border-line bg-surface px-4 py-3" name="message" required minLength={10} maxLength={2000} />
-      </label>
-      <input className="hidden" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      <button className="min-h-12 rounded-full bg-accent px-6 text-sm font-bold text-white disabled:opacity-60" type="submit" disabled={status === "loading"}>
-        {status === "loading" ? "Sending..." : "Send message"}
-      </button>
-      {status === "success" && <p role="status" className="text-sm font-semibold text-accent">Message sent successfully.</p>}
-      {status === "error" && <p role="alert" className="text-sm font-semibold text-red-700">Message could not be sent. Please email me instead.</p>}
-      {status === "unconfigured" && <p role="status" className="text-sm text-muted">The form is prepared but not live yet. Please use the email address as a fallback.</p>}
-    </form>
-  );
-}

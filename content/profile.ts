@@ -1,5 +1,6 @@
 export type Profile = {
   name: string;
+  photo?: string;
   title: string;
   intro: string;
   careerGoal: string;
@@ -7,12 +8,14 @@ export type Profile = {
   email: string;
   address: string;
   github: string;
+  // TODO: Add a LinkedIn URL when available; the Contact section hides the chip otherwise.
   linkedin?: string;
   resume: string;
 };
 
 export const profile: Profile = {
-  name: "Ramil Merida Bonifacio",
+  name: "Ramil Bonifacio",
+  photo: "/profile.jpg",
   title: "Business Analytics | Laravel PHP | Vite | MySQL",
   intro:
     "I build web and mobile apps as a student and I'm always learning something new, with a focus on clean, practical, user-friendly software.",

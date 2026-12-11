@@ -9,8 +9,8 @@
 1. Check the current Hobby terms before choosing Vercel for any commercial freelance use.
 2. Authenticate: `vercel login`.
 3. Deploy: `vercel --prod`.
-4. Set `NEXT_PUBLIC_WEB3FORMS_KEY` if using Web3Forms.
+4. Add `NEXT_PUBLIC_FORMSPREE_ID` to Vercel Environment Variables.
 
 ## Contact form
-Create a free Web3Forms access key, add it to `.env.local` for local testing and in Vercel Environment Variables for production.
-The form remains an honest fallback until this key is configured.
+Create a Formspree form and copy its form ID into `NEXT_PUBLIC_FORMSPREE_ID` in `.env.local`.
+Set the same variable in Vercel Environment Variables and redeploy. The form stays disabled until the ID is configured.

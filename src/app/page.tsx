@@ -4,7 +4,7 @@ export default function Home() {
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "Ramil Merida Bonifacio",
+    name: "Ramil Bonifacio",
     email: "ramsfromlu@gmail.com",
     url: "https://ramil-bonifacio.vercel.app",
     sameAs: ["https://github.com/ramsfromlu"],
