@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
-import { AnimatePresence, useMotionValue, useMotionValueEvent, useScroll } from "framer-motion";
-import { button as MotionButton, div as MotionDiv, header as MotionHeader, span as MotionSpan } from "framer-motion/m";
+import { AnimatePresence, useMotionValueEvent, useScroll } from "framer-motion";
+import { button as MotionButton, div as MotionDiv, span as MotionSpan } from "framer-motion/m";
 import { Contrast, Menu, X } from "lucide-react";
 import { profile } from "../../content/profile";
 import { motionTokens } from "@/lib/motion";
@@ -46,12 +46,9 @@ export function SiteHeader() {
   const [active, setActive] = useState("about");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [headerHidden, setHeaderHidden] = useState(false);
-  const menuOpenRef = useRef(menuOpen);
   const restoreFocusOnClose = useRef(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
-  const previousScrollY = useMotionValue(0);
   const { scrollY, scrollYProgress } = useScroll();
 
   const closeMenu = useCallback((restoreFocus = false) => {
@@ -59,20 +56,8 @@ export function SiteHeader() {
     setMenuOpen(false);
   }, []);
 
-  useEffect(() => {
-    menuOpenRef.current = menuOpen;
-  }, [menuOpen]);
-
   useMotionValueEvent(scrollY, "change", (latest) => {
-    const previous = previousScrollY.get();
-    const direction = latest - previous;
-
     setScrolled(latest > 12);
-    if (!menuOpenRef.current) {
-      if (latest > 120 && direction > 4) setHeaderHidden(true);
-      if (direction < -4 || latest < 80) setHeaderHidden(false);
-    }
-    previousScrollY.set(latest);
   });
 
   useEffect(() => {
@@ -153,13 +138,7 @@ export function SiteHeader() {
         className="fixed inset-x-0 top-[env(safe-area-inset-top)] z-50 h-0.5 origin-left bg-accent"
         style={{ scaleX: scrollYProgress }}
       />
-      <MotionHeader
-        className={`sticky top-0 z-40 border-b border-line backdrop-blur-md transition-colors duration-300 ${
-          scrolled ? "bg-background/95 shadow-sm" : "bg-background/85"
-        }`}
-        animate={{ y: headerHidden && !menuOpen ? "-100%" : "0%" }}
-        transition={motionTokens.spring}
-      >
+      <header className="site-header sticky top-0 z-40" data-scrolled={scrolled}>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-surface focus:p-3"
@@ -175,9 +154,7 @@ export function SiteHeader() {
               <a
                 key={id}
                 href={`#${id}`}
-                className={`relative flex min-h-11 items-center text-sm font-semibold transition-colors hover:text-accent ${
-                  active === id ? "text-accent" : "text-muted"
-                }`}
+                className="relative flex min-h-11 items-center text-sm font-semibold text-foreground transition-colors hover:text-accent"
                 aria-current={active === id ? "location" : undefined}
               >
                 {label}
@@ -207,21 +184,6 @@ export function SiteHeader() {
           </button>
         </nav>
 
-        <AnimatePresence>
-          {menuOpen && (
-            <MotionButton
-              key="mobile-menu-backdrop"
-              type="button"
-              aria-label="Close navigation"
-              className="fixed inset-0 z-30 bg-black/35 md:hidden"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: motionTokens.duration.micro }}
-              onClick={() => closeMenu(true)}
-            />
-          )}
-        </AnimatePresence>
         <AnimatePresence>
           {menuOpen && (
             <MotionDiv
@@ -259,7 +221,22 @@ export function SiteHeader() {
             </MotionDiv>
           )}
         </AnimatePresence>
-      </MotionHeader>
+      </header>
+      <AnimatePresence>
+        {menuOpen && (
+          <MotionButton
+            key="mobile-menu-backdrop"
+            type="button"
+            aria-label="Close navigation"
+            className="fixed inset-0 z-30 bg-black/35 md:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: motionTokens.duration.micro }}
+            onClick={() => closeMenu(true)}
+          />
+        )}
+      </AnimatePresence>
     </>
   );
 }

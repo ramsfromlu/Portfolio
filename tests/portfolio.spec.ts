@@ -1,4 +1,30 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Locator } from "@playwright/test";
+
+async function getWorstCaseHeaderContrast(header: Locator) {
+  return header.evaluate((element) => {
+    const background = getComputedStyle(element).backgroundColor.match(/[\d.]+/g)?.map(Number);
+    const brand = element.querySelector<HTMLAnchorElement>("nav > a");
+    const text = brand && getComputedStyle(brand).color.match(/[\d.]+/g)?.map(Number);
+    if (!background || background.length < 4 || !text || text.length < 3) return 0;
+
+    const underlay = document.documentElement.classList.contains("dark") ? 255 : 0;
+    const composite = background.slice(0, 3).map((channel) =>
+      channel * background[3] + underlay * (1 - background[3]),
+    );
+    const linearChannel = (channel: number) => {
+      const value = channel / 255;
+      return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+    };
+    const luminance = (channels: number[]) =>
+      0.2126 * linearChannel(channels[0]) +
+      0.7152 * linearChannel(channels[1]) +
+      0.0722 * linearChannel(channels[2]);
+    const textLuminance = luminance(text);
+    const backgroundLuminance = luminance(composite);
+    return (Math.max(textLuminance, backgroundLuminance) + 0.05) /
+      (Math.min(textLuminance, backgroundLuminance) + 0.05);
+  });
+}
 
 test("LumBarong project links to its case study and GitHub repository", async ({ page }) => {
   await page.goto("/");
@@ -39,6 +65,10 @@ test("homepage, navigation, theme, filter, project, resume, form, and 404", asyn
   const startsDark = /\bdark\b/.test(initialThemeClass);
   await page.getByRole("button", { name: "Toggle color theme" }).click();
   await expect(page.locator("html")).toHaveClass(startsDark ? /\blight\b/ : /\bdark\b/);
+  if ((page.viewportSize()?.width ?? 1280) < 768) {
+    await page.getByRole("button", { name: "Close menu" }).click();
+    await expect(page.locator("#mobile-menu")).not.toBeVisible();
+  }
 
   await page.locator("#projects").scrollIntoViewIfNeeded();
   const jeepProjectCard = page.locator("article").filter({
@@ -133,4 +163,76 @@ test("reduced motion disables decorative project image transforms", async ({ pag
   await expect(staggerItem).toBeVisible();
   const staggerTransform = await staggerItem.evaluate((item) => getComputedStyle(item).transform);
   expect(staggerTransform).toBe("none");
+});
+
+test("sticky header stays visible and anchor targets clear it in both themes", async ({ page }) => {
+  await page.goto("/");
+  const header = page.locator("header.site-header");
+  const isMobile = (page.viewportSize()?.width ?? 1280) < 768;
+
+  for (const theme of ["light", "dark"]) {
+    const currentTheme = await page.locator("html").getAttribute("class") ?? "";
+    if (!currentTheme.includes(theme)) {
+      if (isMobile) {
+        await page.getByRole("button", { name: "Open menu" }).click();
+      }
+      await page.getByRole("button", { name: "Toggle color theme" }).click();
+      if (isMobile) {
+        await page.getByRole("button", { name: "Close menu" }).click();
+      }
+    }
+
+    await expect(header).toHaveAttribute("data-scrolled", "false");
+    const brandColor = await header.locator("nav > a").evaluate((link) => getComputedStyle(link).color);
+    expect(brandColor).toBe(theme === "dark" ? "rgb(248, 250, 252)" : "rgb(23, 32, 51)");
+    expect(await header.evaluate((element) => getComputedStyle(element).backgroundColor)).toContain("0.78");
+    expect(await getWorstCaseHeaderContrast(header)).toBeGreaterThanOrEqual(4.5);
+
+    await page.evaluate(() => window.scrollTo(0, 900));
+    await expect(header).toHaveAttribute("data-scrolled", "true");
+    expect(await header.evaluate((element) => getComputedStyle(element).backgroundColor)).toContain("0.88");
+    expect(await getWorstCaseHeaderContrast(header)).toBeGreaterThanOrEqual(4.5);
+    const headerBox = await header.boundingBox();
+    expect(headerBox?.y).toBe(0);
+    expect(await header.evaluate((element) => getComputedStyle(element).transform)).toBe("none");
+
+    if (isMobile) {
+      await page.getByRole("button", { name: "Open menu" }).click();
+    }
+    await page.getByRole("link", { name: "About", exact: true }).click();
+    await expect.poll(() =>
+      page.locator("#about").evaluate((section) => section.getBoundingClientRect().top),
+    ).toBeGreaterThanOrEqual((await header.boundingBox())?.height ?? 80);
+
+    if (isMobile) {
+      await expect(page.locator("#mobile-menu")).not.toBeVisible();
+    }
+    await page.evaluate(() => window.scrollTo(0, 0));
+  }
+});
+
+test("mobile menu keeps its focus trap, backdrop, and scroll lock", async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 1280) >= 768);
+  await page.goto("/");
+  const menuButton = page.getByRole("button", { name: "Open menu" });
+
+  await menuButton.click();
+  const menu = page.locator("#mobile-menu");
+  await expect(menu).toBeVisible();
+  await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe("hidden");
+  await expect(menu.getByRole("link").first()).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(menu.getByRole("button", { name: "Toggle color theme" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(menu.getByRole("link").first()).toBeFocused();
+
+  await page.getByRole("button", { name: "Close navigation" }).click();
+  await expect(menu).not.toBeVisible();
+  await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe("");
+  await expect(menuButton).toBeFocused();
+
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await page.keyboard.press("Escape");
+  await expect(menu).not.toBeVisible();
+  await expect(menuButton).toBeFocused();
 });
