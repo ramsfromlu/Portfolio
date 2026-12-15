@@ -41,11 +41,7 @@ export const fadeUpVariants = {
 
 export const staggerContainerVariants = {
   hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: motionTokens.stagger,
-    },
-  },
+  visible: {},
 };
 
 export const staggerItemVariants = {

@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test("LumBarong project links to its case study and GitHub repository", async ({ page }) => {
   await page.goto("/");
+  await page.waitForLoadState("networkidle");
   const projectCard = page.locator("article").filter({
     has: page.getByRole("heading", { name: "LumBarong" }),
   });
@@ -10,21 +11,22 @@ test("LumBarong project links to its case study and GitHub repository", async ({
   await projectCard.getByRole("link", { name: "Read case study" }).click();
 
   await expect(page).toHaveURL(/\/projects\/lumbarong$/);
-  await expect(page.locator("h1")).toHaveText("LumBarong");
+  await expect(page.getByRole("heading", { name: "LumBarong", exact: true })).toBeVisible();
   await expect(page.getByRole("img", { name: /LumBarong logo/ })).toBeVisible();
   await expect(page.getByText("1 / 4", { exact: true })).toBeVisible();
-  await expect(page.getByText("Home - Featured Filipiniana blouse")).toBeVisible();
+  await expect(page.getByText("Home - Featured Filipiniana blouse", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "GitHub" })).toHaveAttribute(
     "href",
     "https://github.com/ramsfromlu/Lumbarong",
   );
   await page.getByRole("button", { name: "Next screenshot" }).click();
   await expect(page.getByText("2 / 4", { exact: true })).toBeVisible();
-  await expect(page.getByText("Product catalog")).toBeVisible();
+  await expect(page.getByText("Product catalog", { exact: true })).toBeVisible();
 });
 
 test("homepage, navigation, theme, filter, project, resume, form, and 404", async ({ page }) => {
   await page.goto("/");
+  await page.waitForLoadState("networkidle");
   await expect(page.locator("h1")).toContainText("Ramil Bonifacio");
   await expect(page.locator("body")).not.toHaveCSS("overflow-x", "scroll");
 
@@ -33,8 +35,10 @@ test("homepage, navigation, theme, filter, project, resume, form, and 404", asyn
     await expect(page.locator("#mobile-menu")).toBeVisible();
   }
 
+  const initialThemeClass = await page.locator("html").getAttribute("class") ?? "";
+  const startsDark = /\bdark\b/.test(initialThemeClass);
   await page.getByRole("button", { name: "Toggle color theme" }).click();
-  await expect(page.locator("html")).toHaveClass(/dark/);
+  await expect(page.locator("html")).toHaveClass(startsDark ? /\blight\b/ : /\bdark\b/);
 
   await page.locator("#projects").scrollIntoViewIfNeeded();
   const jeepProjectCard = page.locator("article").filter({
@@ -56,14 +60,14 @@ test("homepage, navigation, theme, filter, project, resume, form, and 404", asyn
   await expect(lumbarongProjectCard).toBeVisible();
   await page.getByRole("button", { name: "All", exact: true }).click();
 
-  await page.getByRole("link", { name: "Read case study" }).click();
+  await page.getByRole("link", { name: "Read case study" }).first().click();
   await expect(page).toHaveURL(/\/projects\/jeep-ps-tracker/);
-  await expect(page.locator("h1")).toContainText("Jeep PS Tracker");
+  await expect(page.getByRole("heading", { name: "Jeep PS Tracker", exact: true })).toBeVisible();
   await expect(page.getByRole("img", { name: "Jeep PS Tracker logo" })).toBeVisible();
   await expect(page.getByText("1 / 8", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Next screenshot" }).click();
   await expect(page.getByText("2 / 8", { exact: true })).toBeVisible();
-  await expect(page.getByText("Student 1 - Map")).toBeVisible();
+  await expect(page.getByText("Student 1 - Map", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: /^Enlarge screenshot:/ }).click();
   const enlargedScreenshot = page.getByRole("dialog", { name: "Enlarged project screenshot" });
   await expect(enlargedScreenshot).toBeVisible();
@@ -72,8 +76,9 @@ test("homepage, navigation, theme, filter, project, resume, form, and 404", asyn
   await enlargedScreenshot.getByRole("button", { name: "Close enlarged screenshot" }).click();
   await expect(enlargedScreenshot).not.toBeVisible();
 
-  await page.goto("/BONIFACIO_CV.pdf");
-  await expect(page).toHaveURL(/BONIFACIO_CV\.pdf/);
+  const resumeResponse = await page.request.get("/BONIFACIO_CV.pdf");
+  expect(resumeResponse.ok()).toBe(true);
+  expect(resumeResponse.headers()["content-type"]).toContain("application/pdf");
 
   await page.goto("/");
   await page.locator("#contact").scrollIntoViewIfNeeded();
@@ -95,4 +100,32 @@ test("homepage, navigation, theme, filter, project, resume, form, and 404", asyn
 
   await page.goto("/missing-page");
   await expect(page.locator("h1")).toContainText("This page drifted away");
+});
+
+test("responsive layouts avoid horizontal overflow and carousel controls meet touch target size", async ({ page }) => {
+  for (const width of [280, 320, 360, 768]) {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto("/");
+    await expect.poll(() =>
+      page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
+    ).toBe(true);
+  }
+
+  await page.setViewportSize({ width: 360, height: 850 });
+  await page.goto("/projects/jeep-ps-tracker");
+  const picker = page.getByRole("button", { name: /^Show screenshot/ }).first();
+  const bounds = await picker.boundingBox();
+  expect(bounds?.width).toBeGreaterThanOrEqual(44);
+  expect(bounds?.height).toBeGreaterThanOrEqual(44);
+});
+
+test("reduced motion disables decorative project image transforms", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const projectCard = page.locator("#projects article").first();
+  await projectCard.hover();
+  const transform = await projectCard.locator(".motion-image-zoom").evaluate((image) =>
+    getComputedStyle(image).transform,
+  );
+  expect(transform).toBe("none");
 });

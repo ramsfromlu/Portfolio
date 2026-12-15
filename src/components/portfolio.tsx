@@ -1,9 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { m } from "framer-motion";
+import {
+  AnimatePresence,
+  m,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "framer-motion";
 import {
   ArrowRight,
   Award,
@@ -18,20 +24,22 @@ import { projects, type Project, type ProjectCategory } from "../../content/proj
 import { education, experience } from "../../content/education";
 import { certifications } from "../../content/certifications";
 import { ContactSection } from "@/components/contact-section";
+import { Reveal, Stagger, StaggerItem } from "@/components/reveal";
 import { SiteHeader } from "@/components/site-header";
 import { fadeUpVariants, heroStaggerVariants, motionTokens } from "@/lib/motion";
 
 function SectionHeading({ eyebrow, title }: { eyebrow: string; title: string }) {
   return (
-    <div className="mb-10">
+    <Reveal className="mb-10">
       <p className="text-xs font-bold uppercase tracking-[0.22em] text-accent">{eyebrow}</p>
       <h2 className="mt-3 font-serif text-4xl leading-tight sm:text-5xl">{title}</h2>
-    </div>
+    </Reveal>
   );
 }
 
 export function Portfolio() {
   const [filter, setFilter] = useState<ProjectCategory | "All">("All");
+  const reduceMotion = useReducedMotion() ?? false;
 
   const visibleProjects =
     filter === "All" ? projects : projects.filter((project) => project.categories.includes(filter));
@@ -119,10 +127,14 @@ export function Portfolio() {
         <section id="about" className="section-space border-y border-line bg-surface">
           <div className="container-shell grid gap-10 lg:grid-cols-[.75fr_1.25fr]">
             <SectionHeading eyebrow="About" title="A practical builder in progress." />
-            <div className="max-w-2xl">
-              <p className="text-lg leading-8 text-muted">I am a BSIT student specializing in Business Analytics at Laguna University. I enjoy turning practical problems into usable web and mobile applications.</p>
-              <p className="mt-5 text-lg leading-8 text-muted">{profile.careerGoal}</p>
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            <Stagger className="max-w-2xl">
+              <StaggerItem index={0}>
+                <p className="text-lg leading-8 text-muted">I am a BSIT student specializing in Business Analytics at Laguna University. I enjoy turning practical problems into usable web and mobile applications.</p>
+              </StaggerItem>
+              <StaggerItem index={1}>
+                <p className="mt-5 text-lg leading-8 text-muted">{profile.careerGoal}</p>
+              </StaggerItem>
+              <StaggerItem index={2} className="mt-8 grid gap-4 sm:grid-cols-2">
                 <div className="border-l-2 border-accent pl-5">
                   <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted">Strengths</p>
                   <p className="mt-2 leading-7">Self-directed learning, troubleshooting, problem-solving, and hands-on assembly.</p>
@@ -131,17 +143,17 @@ export function Portfolio() {
                   <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted">Interests</p>
                   <p className="mt-2 leading-7">Web and mobile apps, business analytics, dashboards, cybersecurity, and Arduino projects.</p>
                 </div>
-              </div>
-            </div>
+              </StaggerItem>
+            </Stagger>
           </div>
         </section>
 
         <section id="skills" className="section-space">
           <div className="container-shell">
             <SectionHeading eyebrow="Skills" title="Tools I use and areas I’m growing." />
-            <div className="grid min-w-0 gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-2">
+            <Stagger className="grid min-w-0 gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-2">
               {skillGroups.map((group) => (
-                <div key={group.area} className="min-w-0 bg-surface p-5 sm:p-8">
+                <StaggerItem key={group.area} index={skillGroups.indexOf(group)} className="min-w-0 bg-surface p-5 transition-shadow sm:p-8">
                   <h3 className="font-serif text-2xl">{group.area}</h3>
                   <div className="mt-6 space-y-4">
                     {group.skills.map((skill) => (
@@ -151,9 +163,9 @@ export function Portfolio() {
                       </div>
                     ))}
                   </div>
-                </div>
+                </StaggerItem>
               ))}
-            </div>
+            </Stagger>
           </div>
         </section>
 
@@ -165,25 +177,46 @@ export function Portfolio() {
                 <button
                   key={item}
                   type="button"
-                  className={`min-h-11 rounded-full border px-5 text-sm font-bold ${filter === item ? "border-accent bg-accent text-white" : "border-line"}`}
+                  className={`relative inline-flex min-h-11 items-center rounded-full border px-5 text-sm font-bold transition-colors duration-200 ${
+                    filter === item ? "border-accent text-white" : "border-line"
+                  }`}
                   onClick={() => setFilter(item)}
                   aria-pressed={filter === item}
                 >
-                  {item}
+                  {filter === item && (
+                    <m.span
+                      layoutId="project-filter-indicator"
+                      className="absolute inset-0 rounded-full bg-accent"
+                      transition={motionTokens.spring}
+                    />
+                  )}
+                  <span className="relative z-10">{item}</span>
                 </button>
               ))}
             </div>
             <div className="grid gap-6">
-              {visibleProjects.map((project: Project) => (
-                <article key={project.slug} className="grid overflow-hidden rounded-3xl border border-line lg:grid-cols-[.7fr_1.3fr]">
-                  <div className="relative min-h-64 border-b border-line bg-background lg:border-b-0 lg:border-r">
+              <AnimatePresence mode="popLayout" initial={false}>
+                {visibleProjects.map((project: Project) => (
+                <m.article
+                  key={project.slug}
+                  layout
+                  initial={reduceMotion ? false : { opacity: motionTokens.opacity.start, y: motionTokens.distance.enter }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduceMotion ? { opacity: 1 } : { opacity: motionTokens.opacity.start, y: -8 }}
+                  transition={{
+                    duration: reduceMotion ? 0 : motionTokens.duration.standard,
+                    ease: motionTokens.easing.standard,
+                  }}
+                  className="motion-hover-lift group grid overflow-hidden rounded-3xl border border-line lg:grid-cols-[.7fr_1.3fr]"
+                >
+                  <div className="group relative min-h-64 overflow-hidden border-b border-line bg-background lg:border-b-0 lg:border-r">
                     {project.logo ? (
                       <Image
                         src={project.logo.src}
                         alt={project.logo.alt}
                         fill
                         sizes="(max-width: 1024px) 100vw, 35vw"
-                        className="object-contain p-6"
+                        className="motion-image-zoom object-contain p-6"
                       />
                     ) : project.screenshots?.[0] ? (
                       <Image
@@ -191,7 +224,7 @@ export function Portfolio() {
                         alt={project.screenshots[0].alt}
                         fill
                         sizes="(max-width: 1024px) 100vw, 35vw"
-                        className="object-cover"
+                        className="motion-image-zoom object-cover"
                       />
                     ) : (
                       <div className="grid min-h-64 place-items-center p-8">
@@ -217,8 +250,9 @@ export function Portfolio() {
                       Read case study <ArrowRight size={17} />
                     </Link>
                   </div>
-                </article>
-              ))}
+                </m.article>
+                ))}
+              </AnimatePresence>
             </div>
           </div>
         </section>
@@ -232,17 +266,17 @@ export function Portfolio() {
             <div>
               <SectionHeading eyebrow="Experience" title="Where I’ve applied it." />
               <Timeline items={experience} />
-              <div className="mt-10">
+              <Reveal className="mt-10">
                 <h3 className="mb-5 flex items-center gap-2 font-serif text-2xl"><Award size={20} className="text-accent" /> Certifications and training</h3>
-                <div className="grid gap-3">
+                <Stagger className="grid gap-3">
                   {certifications.map((item) => (
-                    <div key={item.title} className="rounded-2xl border border-line bg-surface p-4">
+                    <StaggerItem key={item.title} index={certifications.indexOf(item)} className="rounded-2xl border border-line bg-surface p-4">
                       <p className="font-semibold">{item.title}</p>
                       <p className="mt-1 text-sm text-muted">{item.issuer} · {item.date} · {item.type}</p>
-                    </div>
+                    </StaggerItem>
                   ))}
-                </div>
-              </div>
+                </Stagger>
+              </Reveal>
             </div>
           </div>
         </section>
@@ -250,20 +284,46 @@ export function Portfolio() {
         <ContactSection />
       </main>
       <footer className="border-t border-line px-[env(safe-area-inset-left)] pb-[calc(2rem+env(safe-area-inset-bottom))] pt-8 pr-[env(safe-area-inset-right)]">
-        <div className="container-shell flex flex-col gap-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <Reveal className="container-shell flex flex-col gap-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Ramil Bonifacio</p>
           <a href={profile.github} target="_blank" rel="noopener noreferrer" className="font-semibold">GitHub ↗</a>
-        </div>
+        </Reveal>
       </footer>
     </>
   );
 }
 
 function Timeline({ items }: { items: { title: string; organization: string; location: string; period: string; detail?: string }[] }) {
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion() ?? false;
+  const isLargeViewport = useLargeViewport();
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 80%", "end 45%"],
+  });
+  const lineProgress = useSpring(scrollYProgress, motionTokens.spring);
+
   return (
-    <div className="space-y-6">
-      {items.map((item) => (
-        <article key={`${item.title}-${item.period}`} className="grid grid-cols-[auto_1fr] gap-4">
+    <div ref={timelineRef} className="relative space-y-6">
+      <span aria-hidden="true" className="absolute bottom-2 left-[5px] top-2 w-px bg-line" />
+      <m.span
+        aria-hidden="true"
+        className="absolute bottom-2 left-[5px] top-2 w-px origin-top bg-accent"
+        style={{ scaleY: reduceMotion ? 1 : lineProgress }}
+      />
+      {items.map((item, index) => (
+        <m.article
+          key={`${item.title}-${item.period}`}
+          initial={reduceMotion ? false : {
+            opacity: motionTokens.opacity.start,
+            y: motionTokens.distance.enter,
+            x: isLargeViewport ? (index % 2 === 0 ? -10 : 10) : 0,
+          }}
+          whileInView={{ opacity: 1, y: 0, x: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: motionTokens.duration.standard, ease: motionTokens.easing.standard }}
+          className="relative grid grid-cols-[auto_1fr] gap-4"
+        >
           <span className="mt-2 size-3 rounded-full bg-accent" />
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">{item.period}</p>
@@ -271,9 +331,23 @@ function Timeline({ items }: { items: { title: string; organization: string; loc
             <p className="mt-1 text-sm text-muted">{item.organization} · {item.location}</p>
             {item.detail && <p className="mt-2 text-sm leading-6">{item.detail}</p>}
           </div>
-        </article>
+        </m.article>
       ))}
     </div>
   );
+}
+
+function useLargeViewport() {
+  const [isLarge, setIsLarge] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsLarge(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  return isLarge;
 }
 

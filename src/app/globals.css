@@ -66,8 +66,10 @@ a, button, input, textarea { outline-offset: 4px; }
 .motion-hover-lift { transition: transform 180ms ease-out; }
 @media (hover: hover) and (pointer: fine) {
   .motion-hover-lift:hover { transform: translateY(-2px); }
+  .group:hover .motion-image-zoom { transform: scale(1.04); }
 }
 .motion-hover-lift:active { transform: scale(0.98); }
+.motion-image-zoom { transition: transform 300ms ease-out; }
 
 @media (max-width: 640px) {
   .container-shell { width: min(100% - 32px, 1180px); }
@@ -84,6 +86,9 @@ a, button, input, textarea { outline-offset: 4px; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .motion-hover-lift:hover,
+  .motion-hover-lift:active { transform: none; }
+  .group:hover .motion-image-zoom { transform: none; }
 }
 
 .contact-section :focus-visible {

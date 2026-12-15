@@ -56,14 +56,9 @@ export function StaggerItem({
   className,
   index = 0,
 }: MotionContainerProps & { index?: number }) {
-  const reduceMotion = useReducedMotion() ?? false;
-
   return (
     <m.div
       custom={index}
-      initial={reduceMotion ? false : "hidden"}
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.12 }}
       variants={staggerItemVariants}
       className={className}
     >

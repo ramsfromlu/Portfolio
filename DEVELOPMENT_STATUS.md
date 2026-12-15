@@ -3,7 +3,7 @@
 Updated: 2026-12-15
 
 ## Current stage
-Stage 0 audit complete; waiting for the user's motion-intensity and no-animation preferences before implementation.
+Stages 0–4 are implemented and verified on `feat/motion-responsive`. Post-change performance/accessibility reporting and final delivery checks remain.
 
 ## Completed
 - Interview and content approved
@@ -23,12 +23,16 @@ Stage 0 audit complete; waiting for the user's motion-intensity and no-animation
 - Sitemap, robots, metadata, and social preview
 - Captured the animation/responsive baseline at 18 viewport sizes in `docs/audit/baseline/`
 - Recorded desktop and mobile Lighthouse 13.8 scores in `docs/AUDIT.md`
+- Implemented the centralized motion system and user reduced-motion support
+- Fixed the 280px Skills-card clipping, enlarged carousel selectors to 44px, and improved safe-area/viewport handling
+- Added hero, navigation, section, project-filter, timeline, carousel, and project-detail motion
+- Added mobile navigation Escape handling, focus trapping/restoration, and scroll locking
+- Added responsive, project, contact, and reduced-motion Playwright coverage
 
 ## Pending
-- Confirm Subtle, Balanced, or Expressive motion and any sections to leave unanimated
-- Implement the motion system, responsive fixes, accessibility work, and post-change validation on `feat/motion-responsive`
-- Complete Playwright/browser execution after missing Windows browser libraries are available
-- Complete lighthouse and accessibility scans
+- Capture post-change viewport screenshots and compare Lighthouse results with the baseline
+- Complete final accessibility/performance review and documentation
+- Push `feat/motion-responsive` and verify a Vercel preview if access is available; do not merge without approval
 - Create Formspree form and configure its ID locally and in Vercel
 - Add missing GitHub project link and LinkedIn URL
 - Initialize GitHub and deploy
@@ -39,29 +43,28 @@ Stage 0 audit complete; waiting for the user's motion-intensity and no-animation
 - LinkedIn URL not provided
 - Formspree form ID not configured
 - Certificate and honor proof files not yet copied
-- Playwright browser launch is blocked by missing Windows system libraries: harfbuzz.dll, ICU, Brotli, JPEG XL, zlib, crypto, ngtcp2, and spng
-- Baseline Lighthouse mobile Performance is 84; desktop Performance is 100
-- The 280px viewport has clipped Skills-card content; carousel screenshot picker buttons are 12px
-- Mobile navigation does not close on Escape and lacks focus trapping and body-scroll lock
+- Baseline Lighthouse mobile Performance is 84; desktop Performance is 100. Post-change scores have not yet been measured.
 - INP, real-device behavior, Firefox/WebKit, axe, and 4x CPU-throttled smoothness remain unverified
-- Firefox, WebKit, real iOS/Android, macOS Safari, Lighthouse live, and live deployment not yet tested
+- Firefox, WebKit, real iOS/Android, macOS Safari, and live deployment have not yet been tested
 
 ## Verified
 - `npm run typecheck` passes
 - `npm run lint` passes
 - `npm run build` passes
-- Local development server responds at `http://localhost:3000` with HTTP 200
-- Chromium, Firefox, and WebKit binaries were downloaded, but browser execution is blocked by missing host libraries
+- `npm run test:e2e` passes (12 tests across 360px, 768px, and 1280px projects)
+- Responsive scans at 280–2560px report no document-level horizontal overflow; skills content does not clip
+- Project screenshot selectors measure 44×44px at 280px, 360px, and 768px
+- Reduced-motion browser emulation prevents project image hover transforms
+- Production preview responds at `http://localhost:3001`
 
 ## Resume commands
 ```powershell
 cd E:\myPortfolio
-npm install
 npm run typecheck
 npm run lint
 npm run build
-npm run dev
+npm run test:e2e
 ```
 
 ## Next exact task
-Ask the user for motion intensity and any sections to keep still, then create `feat/motion-responsive` and begin Stage 1. Use `npm run dev`, `npm run typecheck`, `npm run lint`, `npm run build`, and `npm run test:e2e` to resume validation.
+Capture post-upgrade viewport screenshots and Lighthouse reports, compare against `docs/AUDIT.md`, then finish documentation and delivery checks.
