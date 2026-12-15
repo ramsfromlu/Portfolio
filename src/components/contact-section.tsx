@@ -13,7 +13,7 @@ type SubmitStatus = "idle" | "submitting" | "success" | "error";
 const genericSubmitError = "Your message could not be sent. Please try again.";
 
 const fieldClassName =
-  "h-[52px] w-full rounded-[14px] border border-contact-card-border bg-contact-bg px-4 text-contact-text placeholder:text-contact-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-contact-accent";
+  "h-[52px] w-full rounded-[14px] border border-contact-card-border bg-contact-bg px-4 text-base text-contact-text placeholder:text-contact-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-contact-accent";
 const fieldLabelClassName = "text-sm font-semibold text-contact-text";
 
 export function ContactSection() {
@@ -354,7 +354,7 @@ function ContactForm({ formspreeId }: { formspreeId?: string }) {
           required
           maxLength={4000}
           placeholder="Tell me a bit about the role or project…"
-          className="w-full resize-none rounded-[14px] border border-contact-card-border bg-contact-bg px-4 py-3 text-contact-text placeholder:text-contact-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-contact-accent"
+          className="w-full resize-none rounded-[14px] border border-contact-card-border bg-contact-bg px-4 py-3 text-base text-contact-text placeholder:text-contact-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-contact-accent"
           aria-invalid={Boolean(fieldErrors.message)}
           aria-describedby={fieldErrors.message ? "contact-message-error" : undefined}
           onChange={() => clearFieldError("message")}

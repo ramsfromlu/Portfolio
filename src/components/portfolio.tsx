@@ -121,7 +121,7 @@ export function Portfolio() {
       </header>
 
       <main id="main">
-        <section className="container-shell grid min-h-[calc(100vh-80px)] items-center gap-10 py-16 lg:grid-cols-[1.25fr_.75fr]">
+        <section className="container-shell grid min-h-[calc(100svh-5rem)] items-center gap-10 py-16 lg:grid-cols-[1.25fr_.75fr]">
           <m.div
             initial={{ opacity: motionTokens.opacity.start, y: motionTokens.distance.enter }}
             animate={{ opacity: 1, y: 0 }}
@@ -209,15 +209,15 @@ export function Portfolio() {
         <section id="skills" className="section-space">
           <div className="container-shell">
             <SectionHeading eyebrow="Skills" title="Tools I use and areas I’m growing." />
-            <div className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-2">
+            <div className="grid min-w-0 gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-2">
               {skillGroups.map((group) => (
-                <div key={group.area} className="bg-surface p-6 sm:p-8">
+                <div key={group.area} className="min-w-0 bg-surface p-5 sm:p-8">
                   <h3 className="font-serif text-2xl">{group.area}</h3>
                   <div className="mt-6 space-y-4">
                     {group.skills.map((skill) => (
-                      <div key={skill.name} className="flex items-center justify-between gap-4 border-b border-line pb-4 last:border-0">
-                        <span className="font-semibold">{skill.name}</span>
-                        <span className="text-right text-sm text-muted">{skill.level}</span>
+                      <div key={skill.name} className="flex min-w-0 items-center justify-between gap-2 border-b border-line pb-4 last:border-0">
+                        <span className="min-w-0 break-words font-semibold">{skill.name}</span>
+                        <span className="max-w-[46%] shrink-0 break-words text-right text-sm text-muted">{skill.level}</span>
                       </div>
                     ))}
                   </div>
@@ -319,7 +319,7 @@ export function Portfolio() {
 
         <ContactSection />
       </main>
-      <footer className="border-t border-line py-8">
+      <footer className="border-t border-line px-[env(safe-area-inset-left)] pb-[calc(2rem+env(safe-area-inset-bottom))] pt-8 pr-[env(safe-area-inset-right)]">
         <div className="container-shell flex flex-col gap-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Ramil Bonifacio</p>
           <a href={profile.github} target="_blank" rel="noopener noreferrer" className="font-semibold">GitHub ↗</a>
