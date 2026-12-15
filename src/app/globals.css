@@ -30,20 +30,21 @@
   --color-accentStrong: var(--accent-strong);
   --font-sans: var(--font-sans);
   --font-serif: var(--font-serif);
-  --color-contact-bg: #182036;
-  --color-contact-card: #111827;
-  --color-contact-card-border: #2a3654;
-  --color-contact-pill: #111a2e;
-  --color-contact-pill-border: #2c3a5c;
-  --color-contact-accent: #8aa9f0;
-  --color-contact-accent-text: #0f172a;
-  --color-contact-text: #e8ecf6;
-  --color-contact-muted: #aab4cc;
-  --color-contact-subtle: #8d99b5;
-  --color-contact-status: #4ade80;
-  --color-contact-error: #fecdd3;
-  --color-contact-error-bg: #3f1d2b;
-  --color-contact-error-border: #9f4559;
+  --color-contact-bg: var(--contact-bg);
+  --color-contact-card: var(--contact-card);
+  --color-contact-card-border: var(--contact-card-border);
+  --color-contact-pill: var(--contact-pill);
+  --color-contact-pill-border: var(--contact-pill-border);
+  --color-contact-accent: var(--contact-accent);
+  --color-contact-accent-text: var(--contact-accent-text);
+  --color-contact-heading: var(--contact-heading);
+  --color-contact-text: var(--contact-text);
+  --color-contact-muted: var(--contact-muted);
+  --color-contact-subtle: var(--contact-subtle);
+  --color-contact-status: var(--contact-status);
+  --color-contact-error: var(--contact-error);
+  --color-contact-error-bg: var(--contact-error-bg);
+  --color-contact-error-border: var(--contact-error-border);
 }
 
 html { scroll-behavior: smooth; }
@@ -75,6 +76,42 @@ a, button, input, textarea { outline-offset: 4px; }
 }
 
 .contact-section :focus-visible {
-  outline: 2px solid #8aa9f0;
+  outline: 2px solid var(--contact-accent);
   outline-offset: 2px;
+}
+
+.contact-section {
+  --contact-bg: #f7f5ef;
+  --contact-card: #fffefa;
+  --contact-card-border: #d9dde5;
+  --contact-pill: #f0f2f7;
+  --contact-pill-border: #cbd3df;
+  --contact-accent: #315ea8;
+  --contact-accent-text: #ffffff;
+  --contact-heading: #172033;
+  --contact-text: #172033;
+  --contact-muted: #526178;
+  --contact-subtle: #526178;
+  --contact-status: #15803d;
+  --contact-error: #9f1239;
+  --contact-error-bg: #fff1f2;
+  --contact-error-border: #fecdd3;
+}
+
+.dark .contact-section {
+  --contact-bg: #182036;
+  --contact-card: #111827;
+  --contact-card-border: #2a3654;
+  --contact-pill: #111a2e;
+  --contact-pill-border: #2c3a5c;
+  --contact-accent: #8aa9f0;
+  --contact-accent-text: #0f172a;
+  --contact-heading: #ffffff;
+  --contact-text: #e8ecf6;
+  --contact-muted: #aab4cc;
+  --contact-subtle: #8d99b5;
+  --contact-status: #4ade80;
+  --contact-error: #fecdd3;
+  --contact-error-bg: #3f1d2b;
+  --contact-error-border: #9f4559;
 }

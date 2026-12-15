@@ -45,7 +45,7 @@ export function ContactSection() {
             <p className="text-xs font-bold tracking-[0.18em] text-contact-accent">CONTACT</p>
             <h2
               id="contact-heading"
-              className="font-serif text-[clamp(2.5rem,5vw,3.25rem)] font-normal leading-[1.15] text-white"
+              className="font-serif text-[clamp(2.5rem,5vw,3.25rem)] font-normal leading-[1.15] text-contact-heading"
             >
               Let’s build something practical.
             </h2>
@@ -225,7 +225,7 @@ function ContactForm({ formspreeId }: { formspreeId?: string }) {
           <span className="mx-auto grid size-14 place-items-center rounded-full bg-contact-pill text-contact-status">
             <Mail size={24} aria-hidden="true" />
           </span>
-          <h3 className="mt-6 font-serif text-3xl text-white">Thanks for reaching out.</h3>
+          <h3 className="mt-6 font-serif text-3xl text-contact-heading">Thanks for reaching out.</h3>
           <p className="mt-3 leading-7 text-contact-muted">
             Your message is on its way. I’ll get back to you as soon as I can.
           </p>
