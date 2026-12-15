@@ -128,4 +128,9 @@ test("reduced motion disables decorative project image transforms", async ({ pag
     getComputedStyle(image).transform,
   );
   expect(transform).toBe("none");
+
+  const staggerItem = page.locator(".stagger-container > .stagger-item").first();
+  await expect(staggerItem).toBeVisible();
+  const staggerTransform = await staggerItem.evaluate((item) => getComputedStyle(item).transform);
+  expect(staggerTransform).toBe("none");
 });

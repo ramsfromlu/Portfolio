@@ -70,6 +70,8 @@ a, button, input, textarea { outline-offset: 4px; }
 }
 .motion-hover-lift:active { transform: scale(0.98); }
 .motion-image-zoom { transition: transform 300ms ease-out; }
+.stagger-container > .stagger-item { transform: translateY(16px); transition: transform 500ms ease-out; }
+.stagger-container[data-stagger-visible="true"] > .stagger-item { transform: translateY(0); }
 
 @media (max-width: 640px) {
   .container-shell { width: min(100% - 32px, 1180px); }
@@ -89,6 +91,7 @@ a, button, input, textarea { outline-offset: 4px; }
   .motion-hover-lift:hover,
   .motion-hover-lift:active { transform: none; }
   .group:hover .motion-image-zoom { transform: none; }
+  .stagger-container > .stagger-item { transform: none; }
 }
 
 .contact-section :focus-visible {

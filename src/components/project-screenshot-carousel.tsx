@@ -10,7 +10,8 @@ import {
   type TouchEvent,
 } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { m, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
+import { span as MotionSpan } from "framer-motion/m";
 import { motionTokens } from "@/lib/motion";
 
 type Screenshot = {
@@ -92,7 +93,7 @@ export function ProjectScreenshotCarousel({
             aria-label={`Enlarge screenshot: ${activeScreenshot.caption ?? activeScreenshot.alt}`}
             onClick={() => setIsExpanded(true)}
           >
-            <m.span
+            <MotionSpan
               key={activeIndex}
               className="absolute inset-0 block"
               initial={reduceMotion ? false : { opacity: motionTokens.opacity.start }}
@@ -106,7 +107,7 @@ export function ProjectScreenshotCarousel({
                 sizes={isLandscape ? "(max-width: 900px) 90vw, 896px" : "(max-width: 460px) 90vw, 420px"}
                 className={isLandscape ? "object-contain" : "object-cover"}
               />
-            </m.span>
+            </MotionSpan>
           </button>
         </div>
         {activeScreenshot.caption && (

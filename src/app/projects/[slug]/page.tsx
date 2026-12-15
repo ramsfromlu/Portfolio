@@ -5,7 +5,8 @@ import { Suspense } from "react";
 import { ArrowLeft, ExternalLink, Github } from "lucide-react";
 import { projects } from "../../../../content/projects";
 import { ProjectScreenshotCarousel } from "@/components/project-screenshot-carousel";
-import { Reveal, Stagger, StaggerItem } from "@/components/reveal";
+import { Reveal, Stagger } from "@/components/reveal";
+import { StaggerItem } from "@/components/stagger-item";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));

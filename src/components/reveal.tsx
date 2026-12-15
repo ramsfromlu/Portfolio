@@ -1,12 +1,9 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { m, useReducedMotion } from "framer-motion";
-import {
-  fadeUpVariants,
-  staggerContainerVariants,
-  staggerItemVariants,
-} from "@/lib/motion";
+import { useState, type ReactNode } from "react";
+import { useReducedMotion } from "framer-motion";
+import { div as MotionDiv } from "framer-motion/m";
+import { fadeUpVariants } from "@/lib/motion";
 
 type MotionContainerProps = {
   children: ReactNode;
@@ -20,7 +17,7 @@ export function Reveal({
   const reduceMotion = useReducedMotion() ?? false;
 
   return (
-    <m.div
+    <MotionDiv
       initial={reduceMotion ? false : "hidden"}
       whileInView="visible"
       viewport={{ once: true, amount: 0.16 }}
@@ -28,7 +25,7 @@ export function Reveal({
       className={className}
     >
       {children}
-    </m.div>
+    </MotionDiv>
   );
 }
 
@@ -37,32 +34,16 @@ export function Stagger({
   className,
 }: MotionContainerProps) {
   const reduceMotion = useReducedMotion() ?? false;
+  const [isVisible, setIsVisible] = useState(false);
 
   return (
-    <m.div
-      initial={reduceMotion ? false : "hidden"}
-      whileInView="visible"
+    <MotionDiv
+      onViewportEnter={() => setIsVisible(true)}
       viewport={{ once: true, amount: 0.12 }}
-      variants={staggerContainerVariants}
-      className={className}
+      data-stagger-visible={isVisible || reduceMotion}
+      className={`stagger-container ${className ?? ""}`}
     >
       {children}
-    </m.div>
-  );
-}
-
-export function StaggerItem({
-  children,
-  className,
-  index = 0,
-}: MotionContainerProps & { index?: number }) {
-  return (
-    <m.div
-      custom={index}
-      variants={staggerItemVariants}
-      className={className}
-    >
-      {children}
-    </m.div>
+    </MotionDiv>
   );
 }

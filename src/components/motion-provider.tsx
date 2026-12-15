@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { LazyMotion, MotionConfig } from "framer-motion";
 
-const loadMotionFeatures = () => import("framer-motion").then((module) => module.domMax);
+const loadMotionFeatures = () => import("framer-motion").then((module) => module.domAnimation);
 
 export function MotionProvider({ children }: { children: ReactNode }) {
   return (

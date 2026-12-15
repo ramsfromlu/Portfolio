@@ -9,7 +9,7 @@ export const motionTokens = {
     hover: 2,
   },
   opacity: {
-    start: 0.92,
+    start: 0.995,
   },
   easing: {
     standard: [0.22, 1, 0.36, 1],
@@ -35,37 +35,6 @@ export const fadeUpVariants = {
     transition: {
       duration: motionTokens.duration.entrance,
       ease: motionTokens.easing.standard,
-    },
-  },
-};
-
-export const staggerContainerVariants = {
-  hidden: {},
-  visible: {},
-};
-
-export const staggerItemVariants = {
-  hidden: {
-    opacity: motionTokens.opacity.start,
-    y: motionTokens.distance.enter,
-  },
-  visible: (index = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: motionTokens.duration.standard,
-      ease: motionTokens.easing.standard,
-      delay: Math.min(index, motionTokens.maxStaggeredItems - 1) * motionTokens.stagger,
-    },
-  }),
-};
-
-export const heroStaggerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      delayChildren: motionTokens.duration.micro,
-      staggerChildren: motionTokens.stagger,
     },
   },
 };

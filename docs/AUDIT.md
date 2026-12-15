@@ -62,3 +62,32 @@ Machine-readable viewport results: [responsive-baseline.json](audit/baseline/res
 - `npm run test:e2e` cannot run cleanly with the bundled Chromium binary. Its baseline also has brittle assertions: it expects a mobile menu immediately after a click before hydration, matches two identical carousel captions, and assumes a specific dark-mode class after a theme-toggle click.
 - Edge production smoke checks confirmed that the mobile menu opens, the theme toggle switches both themes, the Web filter shows LumBarong, and project navigation works. There were no browser page errors during those checks.
 - Real iOS/Android devices, Safari, Firefox, WebKit, axe, and 4× CPU-throttled scroll smoothness have not been tested yet.
+
+## Post-upgrade results
+
+The final production build was audited in Microsoft Edge 159 at `http://127.0.0.1:3001`. Desktop scored 100 in Performance, Accessibility, Best Practices, and SEO. Two mobile Lighthouse runs scored 87 and 82; both reported 0.9 s LCP and zero CLS, while TBT varied from 520 ms to 760 ms. The mobile Performance target of 90 was not met, and the spread indicates substantial lab-run variability. The first run transferred 437 KiB overall versus 376 KiB at baseline, so the mobile performance result is mixed rather than a conclusive improvement.
+
+Raw reports: [desktop Lighthouse JSON](audit/after/lighthouse-desktop.json), [mobile Lighthouse JSON (87)](audit/after/lighthouse-mobile.json), [mobile repeat (82)](audit/after/lighthouse-mobile-repeat.json).
+
+The same 18 viewport sizes were captured after the upgrade. A browser scan at each size found no document-level horizontal overflow.
+
+| Viewport | Post-upgrade screenshot |
+| --- | --- |
+| 280×850 | [280x850.jpg](audit/after/280x850.jpg) |
+| 320×850 | [320x850.jpg](audit/after/320x850.jpg) |
+| 360×850 | [360x850.jpg](audit/after/360x850.jpg) |
+| 375×850 | [375x850.jpg](audit/after/375x850.jpg) |
+| 390×850 | [390x850.jpg](audit/after/390x850.jpg) |
+| 412×850 | [412x850.jpg](audit/after/412x850.jpg) |
+| 480×850 | [480x850.jpg](audit/after/480x850.jpg) |
+| 600×850 | [600x850.jpg](audit/after/600x850.jpg) |
+| 768×850 | [768x850.jpg](audit/after/768x850.jpg) |
+| 820×850 | [820x850.jpg](audit/after/820x850.jpg) |
+| 844×390, phone landscape | [844x390.jpg](audit/after/844x390.jpg) |
+| 1024×768, tablet landscape | [1024x768.jpg](audit/after/1024x768.jpg) |
+| 1024×900 | [1024x900.jpg](audit/after/1024x900.jpg) |
+| 1180×850 | [1180x850.jpg](audit/after/1180x850.jpg) |
+| 1280×900 | [1280x900.jpg](audit/after/1280x900.jpg) |
+| 1440×900 | [1440x900.jpg](audit/after/1440x900.jpg) |
+| 1920×1080 | [1920x1080.jpg](audit/after/1920x1080.jpg) |
+| 2560×1440 | [2560x1440.jpg](audit/after/2560x1440.jpg) |

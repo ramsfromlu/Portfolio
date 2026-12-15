@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
-import { AnimatePresence, m, useMotionValue, useMotionValueEvent, useScroll } from "framer-motion";
+import { AnimatePresence, useMotionValue, useMotionValueEvent, useScroll } from "framer-motion";
+import { button as MotionButton, div as MotionDiv, header as MotionHeader, span as MotionSpan } from "framer-motion/m";
 import { Contrast, Menu, X } from "lucide-react";
 import { profile } from "../../content/profile";
 import { motionTokens } from "@/lib/motion";
@@ -30,13 +31,13 @@ function ThemeButton() {
       aria-label="Toggle color theme"
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
     >
-      <m.span
+      <MotionSpan
         aria-hidden="true"
         animate={{ rotate: theme === "dark" ? 180 : 0 }}
         transition={{ duration: motionTokens.duration.standard, ease: motionTokens.easing.standard }}
       >
         <Contrast size={18} />
-      </m.span>
+      </MotionSpan>
     </button>
   );
 }
@@ -147,12 +148,12 @@ export function SiteHeader() {
 
   return (
     <>
-      <m.div
+      <MotionDiv
         aria-hidden="true"
         className="fixed inset-x-0 top-[env(safe-area-inset-top)] z-50 h-0.5 origin-left bg-accent"
         style={{ scaleX: scrollYProgress }}
       />
-      <m.header
+      <MotionHeader
         className={`sticky top-0 z-40 border-b border-line backdrop-blur-md transition-colors duration-300 ${
           scrolled ? "bg-background/95 shadow-sm" : "bg-background/85"
         }`}
@@ -181,11 +182,7 @@ export function SiteHeader() {
               >
                 {label}
                 {active === id && (
-                  <m.span
-                    layoutId="active-section-indicator"
-                    className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-accent"
-                    transition={motionTokens.spring}
-                  />
+                  <span className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-accent" />
                 )}
               </a>
             ))}
@@ -200,19 +197,19 @@ export function SiteHeader() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             onClick={() => (menuOpen ? closeMenu(true) : setMenuOpen(true))}
           >
-            <m.span
+            <MotionSpan
               aria-hidden="true"
               animate={{ rotate: menuOpen ? 90 : 0 }}
               transition={{ duration: motionTokens.duration.micro }}
             >
               {menuOpen ? <X size={20} /> : <Menu size={20} />}
-            </m.span>
+            </MotionSpan>
           </button>
         </nav>
 
         <AnimatePresence>
           {menuOpen && (
-            <m.button
+            <MotionButton
               key="mobile-menu-backdrop"
               type="button"
               aria-label="Close navigation"
@@ -227,7 +224,7 @@ export function SiteHeader() {
         </AnimatePresence>
         <AnimatePresence>
           {menuOpen && (
-            <m.div
+            <MotionDiv
               key="mobile-menu-panel"
               ref={mobileMenuRef}
               id="mobile-menu"
@@ -259,10 +256,10 @@ export function SiteHeader() {
                   <ThemeButton />
                 </div>
               </div>
-            </m.div>
+            </MotionDiv>
           )}
         </AnimatePresence>
-      </m.header>
+      </MotionHeader>
     </>
   );
 }

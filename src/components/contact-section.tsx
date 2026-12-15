@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { m, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
+import { div as MotionDiv } from "framer-motion/m";
 import { ArrowRight, Github, LoaderCircle, Mail, MapPin } from "lucide-react";
 import { profile } from "../../content/profile";
 import { contactFormSchema, contactTopics, type ContactTopic } from "@/lib/contact-schema";
@@ -40,7 +41,7 @@ export function ContactSection() {
       aria-labelledby="contact-heading"
     >
       <div className="mx-auto grid max-w-[1100px] items-center gap-12 md:grid-cols-[1fr_1.1fr] md:gap-16">
-        <m.div
+        <MotionDiv
           initial={initial}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -115,9 +116,9 @@ export function ContactSection() {
               </a>
             )}
           </div>
-        </m.div>
+        </MotionDiv>
 
-        <m.div
+        <MotionDiv
           initial={initial}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -125,7 +126,7 @@ export function ContactSection() {
           className="rounded-[28px] border border-contact-card-border bg-contact-card p-9 shadow-[0_30px_80px_rgba(0,0,0,0.35)] max-[420px]:p-6"
         >
           <ContactForm formspreeId={formspreeId} />
-        </m.div>
+        </MotionDiv>
       </div>
     </section>
   );
