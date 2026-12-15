@@ -5,6 +5,8 @@ import { Suspense } from "react";
 import { ArrowLeft, ExternalLink, Github } from "lucide-react";
 import { projects } from "../../../../content/projects";
 import { ProjectScreenshotCarousel } from "@/components/project-screenshot-carousel";
+import { Reveal, Stagger } from "@/components/reveal";
+import { StaggerItem } from "@/components/stagger-item";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -46,20 +48,20 @@ async function ProjectContent({ params }: { params: Promise<{ slug: string }> })
 
   return (
     <section className="mt-10">
-      <div className="grid gap-10 lg:grid-cols-[1.25fr_.75fr]">
-        <div>
+      <Reveal className="grid gap-10 lg:grid-cols-[1.25fr_.75fr]">
+        <div className="min-w-0">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">{project.status}</p>
-          <h1 className="mt-4 font-serif text-5xl sm:text-7xl">{project.name}</h1>
+          <h1 className="mt-4 break-words font-serif text-[clamp(2.75rem,6vw,4.5rem)]">{project.name}</h1>
           <p className="mt-6 max-w-3xl text-xl leading-8 text-muted">{project.summary}</p>
         </div>
-        <div className="relative grid min-h-72 place-items-center overflow-hidden rounded-3xl border border-line bg-surface p-8">
+        <div className="group relative grid min-h-72 place-items-center overflow-hidden rounded-3xl border border-line bg-surface p-8">
           {project.logo ? (
             <Image
               src={project.logo.src}
               alt={project.logo.alt}
               fill
               sizes="(max-width: 1024px) 100vw, 35vw"
-              className="object-contain"
+              className="motion-image-zoom object-contain"
               loading="eager"
             />
           ) : (
@@ -69,32 +71,32 @@ async function ProjectContent({ params }: { params: Promise<{ slug: string }> })
                 alt={project.screenshots[0].alt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 35vw"
-                className="object-contain"
+                className="motion-image-zoom object-contain"
               />
             ) : (
               <p className="text-center font-serif text-2xl text-muted">Screenshot coming soon</p>
             )
           )}
         </div>
-      </div>
+        </Reveal>
       <ProjectScreenshotCarousel
         screenshots={project.screenshots ?? []}
         orientation={project.screenshotOrientation}
       />
-      <div className="mt-14 grid gap-8 border-t border-line pt-10 md:grid-cols-2">
-        <CaseSection title="Problem">
+      <Stagger className="mt-14 grid gap-8 border-t border-line pt-10 md:grid-cols-2">
+        <StaggerItem index={0}><CaseSection title="Problem">
           <p>{project.problem}</p>
-        </CaseSection>
-        <CaseSection title="My role">
+        </CaseSection></StaggerItem>
+        <StaggerItem index={1}><CaseSection title="My role">
           <p>{project.role}</p>
-        </CaseSection>
-        <CaseSection title="Key features">
+        </CaseSection></StaggerItem>
+        <StaggerItem index={2}><CaseSection title="Key features">
           <ul className="list-disc space-y-2 pl-5">{project.features.map((item) => <li key={item}>{item}</li>)}</ul>
-        </CaseSection>
-        <CaseSection title="What I learned">
+        </CaseSection></StaggerItem>
+        <StaggerItem index={3}><CaseSection title="What I learned">
           <ul className="list-disc space-y-2 pl-5">{project.learned.map((item) => <li key={item}>{item}</li>)}</ul>
-        </CaseSection>
-      </div>
+        </CaseSection></StaggerItem>
+      </Stagger>
       <div className="mt-10 flex flex-wrap gap-3">
         {project.github && <a className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line px-5 text-sm font-bold" href={project.github} target="_blank" rel="noopener noreferrer"><Github size={18} /> GitHub</a>}
         {project.live && <a className="inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-5 text-sm font-bold text-white" href={project.live} target="_blank" rel="noopener noreferrer"><ExternalLink size={18} /> Live site</a>}

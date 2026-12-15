@@ -10,6 +10,9 @@ import {
   type TouchEvent,
 } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { useReducedMotion } from "framer-motion";
+import { span as MotionSpan } from "framer-motion/m";
+import { motionTokens } from "@/lib/motion";
 
 type Screenshot = {
   src: string;
@@ -29,6 +32,7 @@ export function ProjectScreenshotCarousel({
   const touchStartX = useRef<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const isLandscape = orientation === "landscape";
+  const reduceMotion = useReducedMotion() ?? false;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -89,13 +93,21 @@ export function ProjectScreenshotCarousel({
             aria-label={`Enlarge screenshot: ${activeScreenshot.caption ?? activeScreenshot.alt}`}
             onClick={() => setIsExpanded(true)}
           >
-            <Image
-              src={activeScreenshot.src}
-              alt={activeScreenshot.alt}
-              fill
-              sizes={isLandscape ? "(max-width: 900px) 90vw, 896px" : "(max-width: 460px) 90vw, 420px"}
-              className={isLandscape ? "object-contain" : "object-cover"}
-            />
+            <MotionSpan
+              key={activeIndex}
+              className="absolute inset-0 block"
+              initial={reduceMotion ? false : { opacity: motionTokens.opacity.start }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: reduceMotion ? 0 : motionTokens.duration.micro }}
+            >
+              <Image
+                src={activeScreenshot.src}
+                alt={activeScreenshot.alt}
+                fill
+                sizes={isLandscape ? "(max-width: 900px) 90vw, 896px" : "(max-width: 460px) 90vw, 420px"}
+                className={isLandscape ? "object-contain" : "object-cover"}
+              />
+            </MotionSpan>
           </button>
         </div>
         {activeScreenshot.caption && (
@@ -114,16 +126,23 @@ export function ProjectScreenshotCarousel({
           >
             <ChevronLeft size={20} aria-hidden="true" />
           </button>
-          <div className="flex items-center gap-2" aria-label="Choose screenshot">
+          <div className="flex min-w-0 flex-1 items-center justify-start overflow-x-auto" aria-label="Choose screenshot">
             {screenshots.map((screenshot, index) => (
               <button
                 key={screenshot.src}
                 type="button"
-                className={`size-3 rounded-full ${index === activeIndex ? "bg-accent" : "bg-line"}`}
+                className="grid size-11 shrink-0 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 aria-label={`Show screenshot ${index + 1}: ${screenshot.caption ?? screenshot.alt}`}
                 aria-pressed={index === activeIndex}
                 onClick={() => setActiveIndex(index)}
-              />
+              >
+                <span
+                  aria-hidden="true"
+                  className={`size-3 rounded-full transition-colors duration-200 ${
+                    index === activeIndex ? "bg-accent" : "bg-line"
+                  }`}
+                />
+              </button>
             ))}
           </div>
           <button

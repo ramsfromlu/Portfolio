@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
+import { div as MotionDiv } from "framer-motion/m";
 import { ArrowRight, Github, LoaderCircle, Mail, MapPin } from "lucide-react";
 import { profile } from "../../content/profile";
 import { contactFormSchema, contactTopics, type ContactTopic } from "@/lib/contact-schema";
+import { motionTokens } from "@/lib/motion";
 
 type ContactField = "name" | "email" | "message" | "topic";
 type ContactFieldErrors = Partial<Record<ContactField, string>>;
@@ -12,14 +14,19 @@ type SubmitStatus = "idle" | "submitting" | "success" | "error";
 const genericSubmitError = "Your message could not be sent. Please try again.";
 
 const fieldClassName =
-  "h-[52px] w-full rounded-[14px] border border-contact-card-border bg-contact-bg px-4 text-contact-text placeholder:text-contact-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-contact-accent";
+  "h-[52px] w-full rounded-[14px] border border-contact-card-border bg-contact-bg px-4 text-base text-contact-text placeholder:text-contact-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-contact-accent";
 const fieldLabelClassName = "text-sm font-semibold text-contact-text";
 
 export function ContactSection() {
   const reduceMotion = useReducedMotion() ?? false;
   const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID?.trim();
-  const initial = reduceMotion ? false : { opacity: 0, y: 16 };
-  const transition = { duration: reduceMotion ? 0 : 0.5, ease: "easeOut" as const };
+  const initial = reduceMotion
+    ? false
+    : { opacity: motionTokens.opacity.start, y: motionTokens.distance.enter };
+  const transition = {
+    duration: reduceMotion ? 0 : motionTokens.duration.entrance,
+    ease: motionTokens.easing.standard,
+  };
 
   useEffect(() => {
     if (!formspreeId && process.env.NODE_ENV === "development") {
@@ -34,7 +41,7 @@ export function ContactSection() {
       aria-labelledby="contact-heading"
     >
       <div className="mx-auto grid max-w-[1100px] items-center gap-12 md:grid-cols-[1fr_1.1fr] md:gap-16">
-        <motion.div
+        <MotionDiv
           initial={initial}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -45,7 +52,7 @@ export function ContactSection() {
             <p className="text-xs font-bold tracking-[0.18em] text-contact-accent">CONTACT</p>
             <h2
               id="contact-heading"
-              className="font-serif text-[clamp(2.5rem,5vw,3.25rem)] font-normal leading-[1.15] text-white"
+              className="font-serif text-[clamp(2.5rem,5vw,3.25rem)] font-normal leading-[1.15] text-contact-heading"
             >
               Let’s build something practical.
             </h2>
@@ -109,9 +116,9 @@ export function ContactSection() {
               </a>
             )}
           </div>
-        </motion.div>
+        </MotionDiv>
 
-        <motion.div
+        <MotionDiv
           initial={initial}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -119,7 +126,7 @@ export function ContactSection() {
           className="rounded-[28px] border border-contact-card-border bg-contact-card p-9 shadow-[0_30px_80px_rgba(0,0,0,0.35)] max-[420px]:p-6"
         >
           <ContactForm formspreeId={formspreeId} />
-        </motion.div>
+        </MotionDiv>
       </div>
     </section>
   );
@@ -225,7 +232,7 @@ function ContactForm({ formspreeId }: { formspreeId?: string }) {
           <span className="mx-auto grid size-14 place-items-center rounded-full bg-contact-pill text-contact-status">
             <Mail size={24} aria-hidden="true" />
           </span>
-          <h3 className="mt-6 font-serif text-3xl text-white">Thanks for reaching out.</h3>
+          <h3 className="mt-6 font-serif text-3xl text-contact-heading">Thanks for reaching out.</h3>
           <p className="mt-3 leading-7 text-contact-muted">
             Your message is on its way. I’ll get back to you as soon as I can.
           </p>
@@ -348,7 +355,7 @@ function ContactForm({ formspreeId }: { formspreeId?: string }) {
           required
           maxLength={4000}
           placeholder="Tell me a bit about the role or project…"
-          className="w-full resize-none rounded-[14px] border border-contact-card-border bg-contact-bg px-4 py-3 text-contact-text placeholder:text-contact-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-contact-accent"
+          className="w-full resize-none rounded-[14px] border border-contact-card-border bg-contact-bg px-4 py-3 text-base text-contact-text placeholder:text-contact-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-contact-accent"
           aria-invalid={Boolean(fieldErrors.message)}
           aria-describedby={fieldErrors.message ? "contact-message-error" : undefined}
           onChange={() => clearFieldError("message")}

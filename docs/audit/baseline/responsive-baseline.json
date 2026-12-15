@@ -1,0 +1,369 @@
+{
+  "results": [
+    {
+      "size": "280x850",
+      "viewport": 280,
+      "clientWidth": 280,
+      "documentWidth": 280,
+      "pageHeight": 10716,
+      "overflowingElements": [
+        "div.bg-surface.p-6",
+        "div.bg-surface.p-6",
+        "div.bg-surface.p-6",
+        "div.bg-surface.p-6",
+        "div.absolute.-left-[10000px]",
+        "label.",
+        "input#contact-gotcha."
+      ],
+      "heroOpacity": "1",
+      "metrics": {
+        "lcp": 612,
+        "cls": 0,
+        "inp": null
+      },
+      "resources": 415969,
+      "scriptBytes": 242367
+    },
+    {
+      "size": "320x850",
+      "viewport": 320,
+      "clientWidth": 320,
+      "documentWidth": 320,
+      "pageHeight": 10117,
+      "overflowingElements": [
+        "div.absolute.-left-[10000px]",
+        "label.",
+        "input#contact-gotcha."
+      ],
+      "heroOpacity": "1",
+      "metrics": {
+        "lcp": 612,
+        "cls": 0,
+        "inp": null
+      },
+      "resources": 415969,
+      "scriptBytes": 242367
+    },
+    {
+      "size": "360x850",
+      "viewport": 360,
+      "clientWidth": 360,
+      "documentWidth": 360,
+      "pageHeight": 9554,
+      "overflowingElements": [
+        "div.absolute.-left-[10000px]",
+        "label.",
+        "input#contact-gotcha."
+      ],
+      "heroOpacity": "1",
+      "metrics": {
+        "lcp": 612,
+        "cls": 0,
+        "inp": null
+      },
+      "resources": 415969,
+      "scriptBytes": 242367
+    },
+    {
+      "size": "375x850",
+      "viewport": 375,
+      "clientWidth": 375,
+      "documentWidth": 375,
+      "pageHeight": 9404,
+      "overflowingElements": [
+        "div.absolute.-left-[10000px]",
+        "label.",
+        "input#contact-gotcha."
+      ],
+      "heroOpacity": "1",
+      "metrics": {
+        "lcp": 612,
+        "cls": 0,
+        "inp": null
+      },
+      "resources": 415969,
+      "scriptBytes": 242367
+    },
+    {
+      "size": "390x850",
+      "viewport": 390,
+      "clientWidth": 390,
+      "documentWidth": 390,
+      "pageHeight": 9305,
+      "overflowingElements": [
+        "div.absolute.-left-[10000px]",
+        "label.",
+        "input#contact-gotcha."
+      ],
+      "heroOpacity": "1",
+      "metrics": {
+        "lcp": 612,
+        "cls": 0,
+        "inp": null
+      },
+      "resources": 472763,
+      "scriptBytes": 242367
+    },
+    {
+      "size": "412x850",
+      "viewport": 412,
+      "clientWidth": 412,
+      "documentWidth": 412,
+      "pageHeight": 9028,
+      "overflowingElements": [
+        "div.absolute.-left-[10000px]",
+        "label.",
+        "input#contact-gotcha."
+      ],
+      "heroOpacity": "1",
+      "metrics": {
+        "lcp": 612,
+        "cls": 0,
+        "inp": null
+      },
+      "resources": 472763,
+      "scriptBytes": 242367
+    },
+    {
+      "size": "480x850",
+      "viewport": 480,
+      "clientWidth": 480,
+      "documentWidth": 480,
+      "pageHeight": 8883,
+      "overflowingElements": [
+        "div.absolute.-left-[10000px]",
+        "label.",
+        "input#contact-gotcha."
+      ],
+      "heroOpacity": "1",
+      "metrics": {
+        "lcp": 612,
+        "cls": 0,
+        "inp": null
+      },
+      "resources": 472763,
+      "scriptBytes": 242367
+    },
+    {
+      "size": "600x850",
+      "viewport": 600,
+      "clientWidth": 600,
+      "documentWidth": 600,
+      "pageHeight": 8345,
+      "overflowingElements": [
+        "div.absolute.-left-[10000px]",
+        "label.",
+        "input#contact-gotcha."
+      ],
+      "heroOpacity": "1",
+      "metrics": {
+        "lcp": 612,
+        "cls": 0,
+        "inp": null
+      },
+      "resources": 472763,
+      "scriptBytes": 242367
+    },
+    {
+      "size": "768x850",
+      "viewport": 768,
+      "clientWidth": 768,
+      "documentWidth": 768,
+      "pageHeight": 7453,
+      "overflowingElements": [
+        "div.absolute.-left-[10000px]",
+        "label.",
+        "input#contact-gotcha."
+      ],
+      "heroOpacity": "1",
+      "metrics": {
+        "lcp": 612,
+        "cls": 0,
+        "inp": null
+      },
+      "resources": 572453,
+      "scriptBytes": 242367
+    },
+    {
+      "size": "820x850",
+      "viewport": 820,
+      "clientWidth": 820,
+      "documentWidth": 820,
+      "pageHeight": 7365,
+      "overflowingElements": [
+        "div.absolute.-left-[10000px]",
+        "label.",
+        "input#contact-gotcha."
+      ],
+      "heroOpacity": "1",
+      "metrics": {
+        "lcp": 612,
+        "cls": 0,
+        "inp": null
+      },
+      "resources": 572453,
+      "scriptBytes": 242367
+    },
+    {
+      "size": "844x390",
+      "viewport": 844,
+      "clientWidth": 844,
+      "documentWidth": 844,
+      "pageHeight": 7365,
+      "overflowingElements": [
+        "div.absolute.-left-[10000px]",
+        "label.",
+        "input#contact-gotcha."
+      ],
+      "heroOpacity": "1",
+      "metrics": {
+        "lcp": 612,
+        "cls": 0,
+        "inp": null
+      },
+      "resources": 713099,
+      "scriptBytes": 242367
+    },
+    {
+      "size": "1024x768",
+      "viewport": 1024,
+      "clientWidth": 1024,
+      "documentWidth": 1024,
+      "pageHeight": 5863,
+      "overflowingElements": [
+        "div.absolute.-left-[10000px]",
+        "label.",
+        "input#contact-gotcha."
+      ],
+      "heroOpacity": "1",
+      "metrics": {
+        "lcp": 612,
+        "cls": 0,
+        "inp": null
+      },
+      "resources": 713099,
+      "scriptBytes": 242367
+    },
+    {
+      "size": "1024x900",
+      "viewport": 1024,
+      "clientWidth": 1024,
+      "documentWidth": 1024,
+      "pageHeight": 5995,
+      "overflowingElements": [
+        "div.absolute.-left-[10000px]",
+        "label.",
+        "input#contact-gotcha."
+      ],
+      "heroOpacity": "1",
+      "metrics": {
+        "lcp": 612,
+        "cls": 0,
+        "inp": null
+      },
+      "resources": 713099,
+      "scriptBytes": 242367
+    },
+    {
+      "size": "1180x850",
+      "viewport": 1180,
+      "clientWidth": 1180,
+      "documentWidth": 1180,
+      "pageHeight": 5654,
+      "overflowingElements": [
+        "div.absolute.-left-[10000px]",
+        "label.",
+        "input#contact-gotcha."
+      ],
+      "heroOpacity": "1",
+      "metrics": {
+        "lcp": 612,
+        "cls": 0,
+        "inp": null
+      },
+      "resources": 713099,
+      "scriptBytes": 242367
+    },
+    {
+      "size": "1280x900",
+      "viewport": 1280,
+      "clientWidth": 1280,
+      "documentWidth": 1280,
+      "pageHeight": 5644,
+      "overflowingElements": [
+        "div.absolute.-left-[10000px]",
+        "label.",
+        "input#contact-gotcha."
+      ],
+      "heroOpacity": "1",
+      "metrics": {
+        "lcp": 612,
+        "cls": 0,
+        "inp": null
+      },
+      "resources": 713099,
+      "scriptBytes": 242367
+    },
+    {
+      "size": "1440x900",
+      "viewport": 1440,
+      "clientWidth": 1440,
+      "documentWidth": 1440,
+      "pageHeight": 5644,
+      "overflowingElements": [
+        "div.absolute.-left-[10000px]",
+        "label.",
+        "input#contact-gotcha."
+      ],
+      "heroOpacity": "1",
+      "metrics": {
+        "lcp": 612,
+        "cls": 0,
+        "inp": null
+      },
+      "resources": 713099,
+      "scriptBytes": 242367
+    },
+    {
+      "size": "1920x1080",
+      "viewport": 1920,
+      "clientWidth": 1920,
+      "documentWidth": 1920,
+      "pageHeight": 5824,
+      "overflowingElements": [
+        "div.absolute.-left-[10000px]",
+        "label.",
+        "input#contact-gotcha."
+      ],
+      "heroOpacity": "1",
+      "metrics": {
+        "lcp": 612,
+        "cls": 0,
+        "inp": null
+      },
+      "resources": 713099,
+      "scriptBytes": 242367
+    },
+    {
+      "size": "2560x1440",
+      "viewport": 2560,
+      "clientWidth": 2560,
+      "documentWidth": 2560,
+      "pageHeight": 6184,
+      "overflowingElements": [
+        "div.absolute.-left-[10000px]",
+        "label.",
+        "input#contact-gotcha."
+      ],
+      "heroOpacity": "1",
+      "metrics": {
+        "lcp": 612,
+        "cls": 0,
+        "inp": null
+      },
+      "resources": 713099,
+      "scriptBytes": 242367
+    }
+  ],
+  "browserErrors": []
+}

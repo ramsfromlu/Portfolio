@@ -1,9 +1,9 @@
 # Development Status
 
-Updated: 2026-12-11
+Updated: 2026-12-15
 
 ## Current stage
-Implementation
+Stages 0–4 are implemented and verified on `feat/motion-responsive`. Final responsive captures and verification are complete; the mobile Lighthouse Performance target of 90 remains unmet.
 
 ## Completed
 - Interview and content approved
@@ -21,10 +21,17 @@ Implementation
 - Jeep PS Tracker screenshots added in login, student 1-4, driver 1-3 order
 - Login credentials and message details redacted from screenshots
 - Sitemap, robots, metadata, and social preview
+- Captured before-and-after responsive screenshots at 18 viewport sizes in `docs/audit/`
+- Recorded baseline and post-upgrade Lighthouse 13.8 results in `docs/AUDIT.md`
+- Implemented the centralized motion system and user reduced-motion support
+- Fixed the 280px Skills-card clipping, enlarged carousel selectors to 44px, and improved safe-area/viewport handling
+- Added hero, navigation, section, project-filter, timeline, carousel, and project-detail motion
+- Added mobile navigation Escape handling, focus trapping/restoration, and scroll locking
+- Added responsive, project, contact, and reduced-motion Playwright coverage
 
 ## Pending
-- Complete Playwright/browser execution after missing Windows browser libraries are available
-- Complete lighthouse and accessibility scans
+- Investigate mobile Lighthouse variability and improve Performance to the 90 target if this can be achieved without compromising motion or accessibility
+- Push `feat/motion-responsive` and verify a Vercel preview if access is available; do not merge without approval
 - Create Formspree form and configure its ID locally and in Vercel
 - Add missing GitHub project link and LinkedIn URL
 - Initialize GitHub and deploy
@@ -35,25 +42,28 @@ Implementation
 - LinkedIn URL not provided
 - Formspree form ID not configured
 - Certificate and honor proof files not yet copied
-- Playwright browser launch is blocked by missing Windows system libraries: harfbuzz.dll, ICU, Brotli, JPEG XL, zlib, crypto, ngtcp2, and spng
-- Firefox, WebKit, real iOS/Android, macOS Safari, Lighthouse live, and live deployment not yet tested
+- Baseline Lighthouse mobile Performance is 84; post-upgrade runs scored 87 and 82 (TBT 520–760 ms), so the 90 target remains unmet. Desktop remains 100.
+- INP, real-device behavior, Firefox/WebKit, axe, and 4x CPU-throttled smoothness remain unverified
+- Firefox, WebKit, real iOS/Android, macOS Safari, and live deployment have not yet been tested
 
 ## Verified
 - `npm run typecheck` passes
 - `npm run lint` passes
 - `npm run build` passes
-- Local development server responds at `http://localhost:3000` with HTTP 200
-- Chromium, Firefox, and WebKit binaries were downloaded, but browser execution is blocked by missing host libraries
+- `npm run test:e2e` passes (12 tests across 360px, 768px, and 1280px projects)
+- Responsive scans at 280–2560px report no document-level horizontal overflow; skills content does not clip
+- Project screenshot selectors measure 44×44px at 280px, 360px, and 768px
+- Reduced-motion browser emulation prevents project image and stagger transforms
+- Production preview responds at `http://localhost:3001`
 
 ## Resume commands
 ```powershell
 cd E:\myPortfolio
-npm install
 npm run typecheck
 npm run lint
 npm run build
-npm run dev
+npm run test:e2e
 ```
 
 ## Next exact task
-Add project GitHub and LinkedIn URLs when provided; continue browser, accessibility, and deployment checks.
+If continuing performance tuning, start with the mixed mobile Lighthouse results and preserve the current accessibility and reduced-motion behavior.
