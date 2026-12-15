@@ -1,20 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useTheme } from "next-themes";
 import { m } from "framer-motion";
 import {
   ArrowRight,
   Award,
-  Contrast,
   Download,
   Github,
   Linkedin,
   Mail,
-  Menu,
-  X,
 } from "lucide-react";
 import { profile } from "../../content/profile";
 import { skillGroups } from "../../content/skills";
@@ -22,15 +18,8 @@ import { projects, type Project, type ProjectCategory } from "../../content/proj
 import { education, experience } from "../../content/education";
 import { certifications } from "../../content/certifications";
 import { ContactSection } from "@/components/contact-section";
-import { motionTokens } from "@/lib/motion";
-
-const navItems = [
-  ["About", "about"],
-  ["Skills", "skills"],
-  ["Projects", "projects"],
-  ["Education", "education"],
-  ["Contact", "contact"],
-] as const;
+import { SiteHeader } from "@/components/site-header";
+import { fadeUpVariants, heroStaggerVariants, motionTokens } from "@/lib/motion";
 
 function SectionHeading({ eyebrow, title }: { eyebrow: string; title: string }) {
   return (
@@ -41,110 +30,51 @@ function SectionHeading({ eyebrow, title }: { eyebrow: string; title: string }) 
   );
 }
 
-function ThemeButton() {
-  const { theme, setTheme } = useTheme();
-  return (
-    <button
-      type="button"
-      className="grid size-11 place-items-center rounded-full border border-line"
-      aria-label="Toggle color theme"
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-    >
-      <Contrast size={18} aria-hidden="true" />
-    </button>
-  );
-}
-
 export function Portfolio() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [active, setActive] = useState("about");
   const [filter, setFilter] = useState<ProjectCategory | "All">("All");
-
-  useEffect(() => {
-    const sections = navItems.map(([, id]) => document.getElementById(id)).filter(Boolean);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
-      },
-      { rootMargin: "-35% 0px -55%", threshold: 0 },
-    );
-    sections.forEach((section) => section && observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
 
   const visibleProjects =
     filter === "All" ? projects : projects.filter((project) => project.categories.includes(filter));
 
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:z-50 focus:top-4 focus:bg-surface focus:p-3">
-        Skip to main content
-      </a>
-      <header className="sticky top-0 z-40 border-b border-line bg-background/95 backdrop-blur">
-        <nav className="container-shell flex h-20 items-center justify-between" aria-label="Primary navigation">
-          <a href="#main" className="font-serif text-xl font-bold">{profile.name}</a>
-          <div className="hidden items-center gap-7 md:flex">
-            {navItems.map(([label, id]) => (
-              <a
-                key={id}
-                href={`#${id}`}
-                className={`text-sm font-semibold ${active === id ? "text-accent" : "text-muted"}`}
-              >
-                {label}
-              </a>
-            ))}
-            <ThemeButton />
-          </div>
-          <button
-            type="button"
-            className="grid size-11 place-items-center rounded-full border border-line md:hidden"
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            {menuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </nav>
-        {menuOpen && (
-          <div id="mobile-menu" className="border-t border-line bg-surface px-4 py-5 md:hidden">
-            <div className="container-shell flex flex-col">
-              {navItems.map(([label, id]) => (
-                <a key={id} href={`#${id}`} className="min-h-11 py-3 text-sm font-semibold" onClick={() => setMenuOpen(false)}>
-                  {label}
-                </a>
-              ))}
-              <div className="mt-3"><ThemeButton /></div>
-            </div>
-          </div>
-        )}
-      </header>
+      <SiteHeader />
 
       <main id="main">
         <section className="container-shell grid min-h-[calc(100svh-5rem)] items-center gap-10 py-16 lg:grid-cols-[1.25fr_.75fr]">
           <m.div
-            initial={{ opacity: motionTokens.opacity.start, y: motionTokens.distance.enter }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: motionTokens.duration.standard, ease: motionTokens.easing.standard }}
+            variants={heroStaggerVariants}
+            initial="hidden"
+            animate="visible"
           >
-            <p className="mb-5 inline-flex rounded-full border border-line px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">
+            <m.p
+              variants={fadeUpVariants}
+              className="mb-5 inline-flex rounded-full border border-line px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-accent"
+            >
               Open to junior developer roles
-            </p>
-            <h1 className="max-w-4xl font-serif text-5xl leading-[0.98] sm:text-7xl">
+            </m.p>
+            <m.h1
+              variants={fadeUpVariants}
+              className="max-w-4xl font-serif text-[clamp(2.75rem,6vw,4.5rem)] leading-[0.98]"
+            >
               {profile.name}
-            </h1>
-            <p className="mt-7 max-w-2xl text-xl leading-relaxed text-muted">{profile.intro}</p>
-            <p className="mt-4 text-sm font-bold uppercase tracking-[0.16em]">{profile.title}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a className="inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 text-sm font-bold text-white transition-colors hover:bg-accentStrong" href="#projects">
-                View projects <ArrowRight size={17} />
+            </m.h1>
+            <m.p variants={fadeUpVariants} className="mt-7 max-w-2xl text-xl leading-relaxed text-muted">
+              {profile.intro}
+            </m.p>
+            <m.p variants={fadeUpVariants} className="mt-4 text-sm font-bold uppercase tracking-[0.16em]">
+              {profile.title}
+            </m.p>
+            <m.div variants={fadeUpVariants} className="mt-8 flex flex-wrap gap-3">
+              <a className="motion-hover-lift group inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 text-sm font-bold text-white transition-colors hover:bg-accentStrong" href="#projects">
+                View projects <ArrowRight size={17} className="transition-transform duration-200 group-hover:translate-x-0.5" />
               </a>
-              <a className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line px-6 text-sm font-bold" href={profile.resume} download>
+              <a className="motion-hover-lift inline-flex min-h-12 items-center gap-2 rounded-full border border-line px-6 text-sm font-bold" href={profile.resume} download>
                 <Download size={17} /> Download resume
               </a>
               <a className="inline-flex min-h-12 items-center rounded-full px-4 text-sm font-bold" href="#contact">Contact me</a>
-            </div>
-            <div className="mt-8 flex gap-3">
+            </m.div>
+            <m.div variants={fadeUpVariants} className="mt-8 flex gap-3">
               <a className="grid size-11 place-items-center rounded-full border border-line" href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                 <Github size={18} />
               </a>
@@ -156,7 +86,7 @@ export function Portfolio() {
               <a className="grid size-11 place-items-center rounded-full border border-line" href={`mailto:${profile.email}`} aria-label="Email">
                 <Mail size={18} />
               </a>
-            </div>
+            </m.div>
           </m.div>
           <m.div
             initial={{ opacity: motionTokens.opacity.start }}

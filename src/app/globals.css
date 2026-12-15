@@ -63,6 +63,11 @@ a, button, input, textarea { outline-offset: 4px; }
 .container-shell { width: min(1180px, calc(100% - clamp(2rem, 4vw, 5rem))); margin-inline: auto; }
 .section-space { padding-block: clamp(4rem, 8vw, 6rem); }
 .font-serif { font-family: var(--font-serif), Georgia, serif; }
+.motion-hover-lift { transition: transform 180ms ease-out; }
+@media (hover: hover) and (pointer: fine) {
+  .motion-hover-lift:hover { transform: translateY(-2px); }
+}
+.motion-hover-lift:active { transform: scale(0.98); }
 
 @media (max-width: 640px) {
   .container-shell { width: min(100% - 32px, 1180px); }

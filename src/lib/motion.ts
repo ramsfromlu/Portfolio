@@ -63,3 +63,13 @@ export const staggerItemVariants = {
     },
   }),
 };
+
+export const heroStaggerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      delayChildren: motionTokens.duration.micro,
+      staggerChildren: motionTokens.stagger,
+    },
+  },
+};
