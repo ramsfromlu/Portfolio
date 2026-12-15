@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { ArrowRight, Github, LoaderCircle, Mail, MapPin } from "lucide-react";
 import { profile } from "../../content/profile";
 import { contactFormSchema, contactTopics, type ContactTopic } from "@/lib/contact-schema";
+import { motionTokens } from "@/lib/motion";
 
 type ContactField = "name" | "email" | "message" | "topic";
 type ContactFieldErrors = Partial<Record<ContactField, string>>;
@@ -18,8 +19,13 @@ const fieldLabelClassName = "text-sm font-semibold text-contact-text";
 export function ContactSection() {
   const reduceMotion = useReducedMotion() ?? false;
   const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID?.trim();
-  const initial = reduceMotion ? false : { opacity: 0, y: 16 };
-  const transition = { duration: reduceMotion ? 0 : 0.5, ease: "easeOut" as const };
+  const initial = reduceMotion
+    ? false
+    : { opacity: motionTokens.opacity.start, y: motionTokens.distance.enter };
+  const transition = {
+    duration: reduceMotion ? 0 : motionTokens.duration.entrance,
+    ease: motionTokens.easing.standard,
+  };
 
   useEffect(() => {
     if (!formspreeId && process.env.NODE_ENV === "development") {
@@ -34,7 +40,7 @@ export function ContactSection() {
       aria-labelledby="contact-heading"
     >
       <div className="mx-auto grid max-w-[1100px] items-center gap-12 md:grid-cols-[1fr_1.1fr] md:gap-16">
-        <motion.div
+        <m.div
           initial={initial}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -109,9 +115,9 @@ export function ContactSection() {
               </a>
             )}
           </div>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           initial={initial}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -119,7 +125,7 @@ export function ContactSection() {
           className="rounded-[28px] border border-contact-card-border bg-contact-card p-9 shadow-[0_30px_80px_rgba(0,0,0,0.35)] max-[420px]:p-6"
         >
           <ContactForm formspreeId={formspreeId} />
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useTheme } from "next-themes";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   ArrowRight,
   Award,
@@ -22,6 +22,7 @@ import { projects, type Project, type ProjectCategory } from "../../content/proj
 import { education, experience } from "../../content/education";
 import { certifications } from "../../content/certifications";
 import { ContactSection } from "@/components/contact-section";
+import { motionTokens } from "@/lib/motion";
 
 const navItems = [
   ["About", "about"],
@@ -121,7 +122,11 @@ export function Portfolio() {
 
       <main id="main">
         <section className="container-shell grid min-h-[calc(100vh-80px)] items-center gap-10 py-16 lg:grid-cols-[1.25fr_.75fr]">
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
+          <m.div
+            initial={{ opacity: motionTokens.opacity.start, y: motionTokens.distance.enter }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: motionTokens.duration.standard, ease: motionTokens.easing.standard }}
+          >
             <p className="mb-5 inline-flex rounded-full border border-line px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">
               Open to junior developer roles
             </p>
@@ -152,8 +157,13 @@ export function Portfolio() {
                 <Mail size={18} />
               </a>
             </div>
-          </motion.div>
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.08, duration: 0.25 }} className="mx-auto aspect-[4/5] w-full max-w-md rounded-[2rem] border border-line bg-surface p-5">
+          </m.div>
+          <m.div
+            initial={{ opacity: motionTokens.opacity.start }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: motionTokens.duration.micro, duration: motionTokens.duration.standard }}
+            className="mx-auto aspect-[4/5] w-full max-w-md rounded-[2rem] border border-line bg-surface p-5"
+          >
             {profile.photo ? (
               <div className="relative h-full overflow-hidden rounded-[1.4rem]">
                 <Image
@@ -173,7 +183,7 @@ export function Portfolio() {
                 </div>
               </div>
             )}
-          </motion.div>
+          </m.div>
         </section>
 
         <section id="about" className="section-space border-y border-line bg-surface">
